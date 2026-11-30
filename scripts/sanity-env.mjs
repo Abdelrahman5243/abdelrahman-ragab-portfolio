@@ -1,8 +1,7 @@
-// Sanity settings for content:pull. Plain HTTP API, no SDK. The project ID is
-// public (it is part of every API URL), so it has a default and builds need
-// no env vars.
-export const PROJECT_ID = process.env.SANITY_PROJECT_ID || "k6748l5s";
-export const DATASET = process.env.SANITY_DATASET || "production";
+// Sanity settings for content:pull. Plain HTTP API, no SDK. Same fixed values
+// as studio/lib/project.js — not secrets, and env vars proved easy to mistype.
+export const PROJECT_ID = "k6748l5s";
+export const DATASET = "production";
 export const API_VERSION = "2024-06-01";
 export const LANGS = ["en", "ar"];
 

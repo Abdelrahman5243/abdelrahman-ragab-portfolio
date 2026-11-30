@@ -8,7 +8,9 @@ import { defineCliConfig } from "sanity/cli";
 // scripts, so it applies to both `sanity dev` and `sanity build`.
 export default defineCliConfig({
   api: {
-    projectId: process.env.SANITY_STUDIO_PROJECT_ID || "k6748l5s",
-    dataset: process.env.SANITY_STUDIO_DATASET || "production",
+    // Same values as lib/project.js — repeated because the CLI loads this file
+    // through a CommonJS transpiler that can't import that ESM module.
+    projectId: "k6748l5s",
+    dataset: "production",
   },
 });

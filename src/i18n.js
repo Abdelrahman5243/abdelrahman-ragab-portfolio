@@ -63,7 +63,7 @@ instance
     // Keep using the backend for namespaces missing from `resources`.
     partialBundledLanguages: true,
     // Initialise synchronously from the bundled resources.
-    initImmediate: false,
+    initAsync: false,
     lng: savedLanguage,
     fallbackLng: "en",
     interpolation: { escapeValue: false },

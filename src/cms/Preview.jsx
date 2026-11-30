@@ -41,8 +41,9 @@ const NO_STEGA = new Set([
 ]);
 
 const client = createClient({
-  projectId: import.meta.env.VITE_SANITY_PROJECT_ID || "k6748l5s",
-  dataset: import.meta.env.VITE_SANITY_DATASET || "production",
+  // Same fixed values as studio/lib/project.js (public, not secrets).
+  projectId: "k6748l5s",
+  dataset: "production",
   apiVersion: "2024-06-01",
   useCdn: false,
   stega: {

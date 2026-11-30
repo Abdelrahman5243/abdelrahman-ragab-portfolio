@@ -3,6 +3,7 @@ import { structureTool } from "sanity/structure";
 import { presentationTool } from "sanity/presentation";
 import { locations, previewOrigin } from "./lib/presentation";
 import { schemaTypes } from "./schemaTypes";
+import { PROJECT_ID, DATASET } from "./lib/project";
 import { structure, LOCALIZED_TYPES } from "./lib/structure";
 
 // Deliberately minimal: no plugins beyond the built-in structure tool. The site
@@ -13,9 +14,8 @@ export default defineConfig({
   title: "Portfolio",
   // Served at /admin: set once via SANITY_STUDIO_BASEPATH (package.json
   // scripts). Setting basePath here too doubled it (/admin/admin).
-  // The project ID is public (it appears in every API URL), not a secret.
-  projectId: process.env.SANITY_STUDIO_PROJECT_ID || "k6748l5s",
-  dataset: process.env.SANITY_STUDIO_DATASET || "production",
+  projectId: PROJECT_ID,
+  dataset: DATASET,
   plugins: [
     structureTool({ structure }),
     // Visual Editing: the site in an iframe with click-to-edit overlays and

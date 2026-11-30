@@ -3,6 +3,11 @@
 React + Vite portfolio (English / Arabic, RTL). All content lives in Sanity;
 the site bundles it at build time and serves static files.
 
+## Requirements
+
+Node 22 (`.nvmrc`; run `nvm use`). The Sanity Studio needs Node ≥ 22.12, and
+Vercel picks the version from `engines` in `package.json`.
+
 ## Commands
 
 | Command                | What it does                                                    |

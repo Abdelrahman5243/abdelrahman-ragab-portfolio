@@ -65,7 +65,8 @@ CORS origins needed (Manage → API → CORS origins):
 ## Publishing on Vercel
 
 - Build command: `npm run build:cms`.
-- No Sanity env vars needed (project ID defaults to `k6748l5s`). Remove the
+- No Sanity env vars needed (project ID and dataset are fixed in
+  `studio/lib/project.js`). Delete any `SANITY_*` vars there, and the
   old `VITE_API_BASE_URL`, `VITE_USE_STATIC_DATA` and `VITE_ARTICLES_REPO_URL`.
 - Auto-deploy on publish: create a Vercel Deploy Hook, then in Sanity
   Manage → API → Webhooks add it with filter
