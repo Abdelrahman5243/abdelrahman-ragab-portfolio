@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Briefcase, MapPin, Calendar, ExternalLink, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -26,14 +26,14 @@ const Experience = () => {
 
   return (
     <section id="experience" className="my-16 w-full">
-      <motion.div
+      <m.div
         className="flex gap-3 items-center mb-8"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
         variants={sectionHeaderVariants}
       >
-        <motion.div
+        <m.div
           className="relative"
           whileHover={{
             rotate: [0, -10, 10, -10, 0],
@@ -47,11 +47,11 @@ const Experience = () => {
             aria-hidden="true"
             size={36}
           />
-        </motion.div>
+        </m.div>
         <h2 className="font-bold text-2xl sm:text-3xl md:text-4xl text-light-title dark:text-dark-title">
           {experience.title}
         </h2>
-      </motion.div>
+      </m.div>
 
       <div className="relative">
         {/* Timeline line */}
@@ -59,7 +59,7 @@ const Experience = () => {
 
         <div className="space-y-6">
           {experience.items?.map((item, index) => (
-            <motion.div
+            <m.div
               key={index}
               custom={index}
               initial="hidden"
@@ -120,7 +120,7 @@ const Experience = () => {
                 {item.projects && (
                   <div className="space-y-4">
                     {item.projects.map((project, pIdx) => (
-                      <motion.div
+                      <m.div
                         key={pIdx}
                         variants={listItemVariants}
                         className="
@@ -153,7 +153,7 @@ const Experience = () => {
                         </div>
                         <ul className="space-y-1.5">
                           {project.achievements.map((ach, aIdx) => (
-                            <motion.li
+                            <m.li
                               key={aIdx}
                               variants={listItemVariants}
                               className="flex items-start gap-2 text-sm sm:text-base text-light-subtitle dark:text-dark-subtitle leading-7"
@@ -162,7 +162,7 @@ const Experience = () => {
                                 -
                               </span>
                               <span>{ach}</span>
-                            </motion.li>
+                            </m.li>
                           ))}
                         </ul>
                         {project.projectId && (
@@ -177,16 +177,16 @@ const Experience = () => {
                             />
                           </Link>
                         )}
-                      </motion.div>
+                      </m.div>
                     ))}
                   </div>
                 )}
 
                 {/* Simple achievements (for trainee / training) */}
                 {item.achievements && (
-                  <motion.ul className="space-y-1.5">
+                  <m.ul className="space-y-1.5">
                     {item.achievements.map((ach, aIdx) => (
-                      <motion.li
+                      <m.li
                         key={aIdx}
                         variants={listItemVariants}
                         className="flex items-start gap-2 text-sm sm:text-base text-light-subtitle dark:text-dark-subtitle leading-7"
@@ -195,12 +195,12 @@ const Experience = () => {
                           -
                         </span>
                         <span>{ach}</span>
-                      </motion.li>
+                      </m.li>
                     ))}
-                  </motion.ul>
+                  </m.ul>
                 )}
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

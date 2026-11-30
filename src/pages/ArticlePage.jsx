@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import ArticleHeader from "../components/article/ArticleHeader";
 import MarkdownRenderer from "../components/article/MarkdownRenderer";
@@ -11,6 +11,7 @@ import { useActiveHeading } from "../hooks/useActiveHeading";
 import SEO from "../components/SEO";
 import "highlight.js/styles/github-dark.css";
 import { fetchArticleBySlug } from "../services/articleService";
+import { usePreviewVersion } from "../cms/previewStore";
 import { ArticlePageSkeleton } from "../components/skeleton/Skeleton";
 import { cardAt, cardSrcSet, isCard, ogCard } from "../utils/cardImage";
 
@@ -26,13 +27,17 @@ export default function ArticlePage() {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
   const { slug } = useParams();
+  const previewVersion = usePreviewVersion();
+  const loadedSlug = useRef(null);
 
   const { activeId, smoothScrollTo } = useActiveHeading();
 
   useEffect(() => {
     const loadArticle = async () => {
       try {
-        setLoading(true);
+        // Skeleton only when opening another article — not when a live draft
+        // update (Sanity Visual Editing) re-reads the same one.
+        if (loadedSlug.current !== slug) setLoading(true);
         const articleData = await fetchArticleBySlug(slug);
         if (!articleData) {
           navigate("/", { replace: true });
@@ -42,6 +47,7 @@ export default function ArticlePage() {
           navigate(`/article/${articleData.slug}`, { replace: true });
         }
         setArticle(articleData);
+        loadedSlug.current = slug;
       } catch (err) {
         console.error("Error fetching article:", err);
         navigate("/", { replace: true });
@@ -50,7 +56,7 @@ export default function ArticlePage() {
       }
     };
     if (slug) loadArticle();
-  }, [slug, navigate]);
+  }, [slug, navigate, previewVersion]);
 
   useEffect(() => {
     if (!article?.markdown) return;

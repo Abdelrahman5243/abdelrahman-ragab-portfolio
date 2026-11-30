@@ -6,6 +6,7 @@ import { ArticleListSkeleton } from "../skeleton/Skeleton";
 import SEO from "../SEO";
 import { useTranslationMode } from "../../hooks/useTranslationMode";
 import { fetchAllArticles } from "../../services/articleService";
+import { usePreviewVersion } from "../../cms/previewStore";
 
 // The home page shows the latest two; the rest live on /all-articles.
 const HOME_COUNT = 2;
@@ -16,11 +17,12 @@ const ArticleSection = ({ showAll }) => {
   const [loading, setLoading] = useState(true);
   const { t } = useTranslationMode();
   const navigate = useNavigate();
+  // Bumps only inside Sanity Visual Editing, re-reading the live drafts.
+  const previewVersion = usePreviewVersion();
 
   useEffect(() => {
     const loadArticles = async () => {
       try {
-        setLoading(true);
         const articlesData = await fetchAllArticles();
 
         if (!articlesData || articlesData.length === 0) {
@@ -43,7 +45,7 @@ const ArticleSection = ({ showAll }) => {
     };
 
     loadArticles();
-  }, [showAll, navigate]);
+  }, [showAll, navigate, previewVersion]);
 
   const seo = showAll && (
     <SEO

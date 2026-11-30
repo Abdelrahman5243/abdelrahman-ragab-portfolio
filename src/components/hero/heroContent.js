@@ -4,7 +4,8 @@ export const HERO_CONTENT = {
   titleKey: "hero.title",
   descriptionKey: "hero.description",
   showCVKey: "hero.showCV",
-  cvUrl: "https://drive.google.com/file/d/1BRF9Q8cnHP5lJ86PbUodL65i1j2CR5rB/view",
+  // The CV link is content (editable in Sanity), read from hero.cvUrl.
+  cvUrlKey: "hero.cvUrl",
   socialLinks: [
     {
       href: "mailto:abdelrahman.ragab.abdelbaky@gmail.com",

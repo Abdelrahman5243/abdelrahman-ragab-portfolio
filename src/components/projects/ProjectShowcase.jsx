@@ -62,9 +62,15 @@ const FolderTree = ({ items }) => (
   </ul>
 );
 
+// Every part is optional (edited in Sanity). A part that was opened and then
+// cleared in the CMS can come through as an empty object, so each one renders
+// only when it actually has content.
 const ProjectShowcase = ({ showcase }) => {
   if (!showcase) return null;
-  const { code, generates, tree } = showcase;
+  const code = showcase.code?.body ? showcase.code : null;
+  const generates = showcase.generates?.items?.length ? showcase.generates : null;
+  const tree = showcase.tree?.items?.length ? showcase.tree : null;
+  if (!code && !generates && !tree) return null;
 
   return (
     <div className="mx-0 sm:mx-2 mb-6 grid gap-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">

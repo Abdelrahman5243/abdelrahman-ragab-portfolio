@@ -43,9 +43,17 @@ export const DATA_LAYER_NAME = "dataLayer";
  */
 const GA_DIRECT_REQUESTED = read("VITE_GA_DIRECT", "NEXT_PUBLIC_GA_DIRECT") === "true";
 
-export const shouldLoadGtm = Boolean(GTM_ID);
-export const shouldLoadClarity = Boolean(CLARITY_PROJECT_ID);
-export const shouldLoadGaDirectly = Boolean(GA_MEASUREMENT_ID) && GA_DIRECT_REQUESTED && !GTM_ID;
+/**
+ * Master switch. While false, no third-party analytics script (GTM, GA4,
+ * Clarity) is loaded in any environment, regardless of the env vars above.
+ * Set to true to turn analytics back on.
+ */
+export const ANALYTICS_ENABLED = false;
+
+export const shouldLoadGtm = ANALYTICS_ENABLED && Boolean(GTM_ID);
+export const shouldLoadClarity = ANALYTICS_ENABLED && Boolean(CLARITY_PROJECT_ID);
+export const shouldLoadGaDirectly =
+  ANALYTICS_ENABLED && Boolean(GA_MEASUREMENT_ID) && GA_DIRECT_REQUESTED && !GTM_ID;
 
 export const IS_DEVELOPMENT = !(env.PROD === true);
 

@@ -10,23 +10,40 @@ const ScrollProgressBar = () => {
     const desktop = window.matchMedia("(min-width: 768px)");
     if (!desktop.matches) return undefined;
 
+    // The scrollable height is cached and refreshed by a ResizeObserver,
+    // which reports after the browser's own layout pass. Reading
+    // scrollHeight directly (on mount or on every scroll frame) forced a
+    // synchronous reflow right after React's first commit.
+    let pageHeight = 0;
+    let docHeight = 0;
     let frame = 0;
     const update = () => {
       frame = 0;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? window.scrollY / docHeight : 0;
       // Transform updates stay on the compositor and don't trigger layout.
       bar.style.transform = `scaleX(${Math.min(1, Math.max(0, pct))})`;
     };
-    const handleScroll = () => {
+    const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
     };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll, { passive: true });
-    update();
+    const observer = new ResizeObserver(([entry]) => {
+      pageHeight = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
+      docHeight = pageHeight - window.innerHeight;
+      schedule();
+    });
+    // A viewport-only resize doesn't change the page height, so the observer
+    // stays silent; innerHeight is cheap to read and never forces layout.
+    const handleResize = () => {
+      docHeight = pageHeight - window.innerHeight;
+      schedule();
+    };
+    observer.observe(document.documentElement);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
     return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
+      observer.disconnect();
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", schedule);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);

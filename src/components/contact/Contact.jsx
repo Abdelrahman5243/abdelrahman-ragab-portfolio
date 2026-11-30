@@ -3,7 +3,7 @@ import { useForm, ValidationError } from "@formspree/react";
 import Spinner from "../spinner/Spinner";
 import { Mail, ExternalLink } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import {
   contactIconVariants,
   contactTitleVariants,
@@ -36,35 +36,35 @@ const Contact = () => {
   return (
     <section id="contact" className="my-16 w-full" ref={ref}>
       <div className="flex gap-4 items-center mb-4 text-3xl">
-        <motion.div
+        <m.div
           variants={contactIconVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
         >
           <Mail className="section-title" aria-hidden="true" />
-        </motion.div>
+        </m.div>
 
-        <motion.h2
+        <m.h2
           variants={contactTitleVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
           className="title mb-0"
         >
           {t("contact.title")}
-        </motion.h2>
+        </m.h2>
       </div>
 
-      <motion.p
+      <m.p
         variants={contactDescriptionVariants}
         initial="hidden"
         animate={isInView ? "visible" : "hidden"}
         className="description mb-8 leading-6"
       >
         {t("contact.description")}
-      </motion.p>
+      </m.p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 my-8 items-start">
-        <motion.form
+        <m.form
           onSubmit={handleSubmit}
           className="flex flex-col gap-4 modal-text"
           aria-labelledby="contact-form"
@@ -114,18 +114,18 @@ const Contact = () => {
           </button>
 
           {state.succeeded && (
-            <motion.p
+            <m.p
               variants={contactSuccessVariants}
               initial="hidden"
               animate="visible"
               className="text-xl mt-6"
             >
               {t("contact.successMessage")}
-            </motion.p>
+            </m.p>
           )}
-        </motion.form>
+        </m.form>
 
-        <motion.div
+        <m.div
           className="grid grid-cols-1 gap-3"
           variants={contactAnimationVariants}
           initial="hidden"
@@ -179,7 +179,7 @@ const Contact = () => {
               </a>
             );
           })}
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

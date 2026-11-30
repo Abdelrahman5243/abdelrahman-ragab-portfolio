@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { PROJECTS_NS } from "../i18n";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import Slider from "../components/slider/Slider";
 import ThumbnailGallery from "../components/lightbox/ThumbnailGallery";
 import RelatedProjects from "../components/projects/RelatedProjects";
@@ -75,7 +75,7 @@ const ProjectDetails = () => {
   if (!projectData) return null;
 
   return (
-    <motion.div
+    <m.div
       key={slug}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -89,7 +89,7 @@ const ProjectDetails = () => {
       />
 
       {/* Back button */}
-      <motion.div
+      <m.div
         initial={{ x: -50, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ delay: 0.2 }}
@@ -101,10 +101,10 @@ const ProjectDetails = () => {
           <ArrowLeft size={18} className={`${i18n.language === "ar" ? "rotate-180" : ""}`} />
           Home
         </Link>
-      </motion.div>
+      </m.div>
 
       {/* Slider */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 50, scale: 0.95 }}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true }}
@@ -119,7 +119,7 @@ const ProjectDetails = () => {
           project={projectData}
           language={i18n.language}
         />
-      </motion.div>
+      </m.div>
 
       {/* Thumbnail Gallery */}
       {projectData.screens_url && projectData.screens_url.length > 0 && (
@@ -127,7 +127,7 @@ const ProjectDetails = () => {
       )}
 
       {/* Project Title & Details */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -215,7 +215,7 @@ const ProjectDetails = () => {
         {Array.isArray(projectData.detailGroups) && projectData.detailGroups.length > 0 ? (
           <div className="mx-0 sm:mx-2 rounded-2xl border border-light-border dark:border-dark-border bg-light-secondary dark:bg-dark-secondary divide-y divide-light-border dark:divide-dark-border">
             {projectData.detailGroups.map((group, gi) => (
-              <motion.section
+              <m.section
                 key={gi}
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -243,13 +243,13 @@ const ProjectDetails = () => {
                     </li>
                   ))}
                 </ul>
-              </motion.section>
+              </m.section>
             ))}
           </div>
         ) : (
           <ul className="mx-0 sm:mx-2 grid gap-3 mt-4 sm:grid-cols-2">
             {parseDetails(projectData.details).map((sentence, i) => (
-              <motion.li
+              <m.li
                 key={i}
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -264,14 +264,14 @@ const ProjectDetails = () => {
                 <span className="text-base sm:text-lg text-light-title/90 dark:text-dark-title/90 leading-7">
                   {sentence}
                 </span>
-              </motion.li>
+              </m.li>
             ))}
           </ul>
         )}
-      </motion.div>
+      </m.div>
 
       <RelatedProjects currentSlug={slug} />
-    </motion.div>
+    </m.div>
   );
 };
 

@@ -3,11 +3,13 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { fetchAllArticles } from "../../services/articleService";
+import { usePreviewVersion } from "../../cms/previewStore";
 
 const NextPrevArticles = ({ currentSlug }) => {
   const { t } = useTranslation();
   const [prev, setPrev] = useState(null);
   const [next, setNext] = useState(null);
+  const previewVersion = usePreviewVersion();
 
   useEffect(() => {
     let active = true;
@@ -23,7 +25,7 @@ const NextPrevArticles = ({ currentSlug }) => {
     return () => {
       active = false;
     };
-  }, [currentSlug]);
+  }, [currentSlug, previewVersion]);
 
   if (!prev && !next) return null;
 

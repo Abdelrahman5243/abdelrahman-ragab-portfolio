@@ -1,34 +1,25 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import viteCompression from "vite-plugin-compression";
-import { visualizer } from "rollup-plugin-visualizer";
+
+// In dev the Sanity Studio runs on its own server (`npm run admin`, port
+// 3333). Redirect /admin (and the old /studio name) there so the same URL
+// works locally and in production, where the studio is built into /admin.
+const adminDevRedirect = {
+  name: "admin-dev-redirect",
+  configureServer(server) {
+    server.middlewares.use((req, res, next) => {
+      if (!/^\/(admin|studio)(\/|$)/.test(req.url)) return next();
+      const rest = req.url.replace(/^\/(admin|studio)/, "");
+      res.statusCode = 302;
+      res.setHeader("Location", `http://localhost:3333/admin${rest}`);
+      res.end();
+    });
+  },
+};
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [
-    react(),
-    // Gzip compression
-    viteCompression({
-      algorithm: "gzip",
-      ext: ".gz",
-      threshold: 10240, // Only compress files larger than 10kb
-      deleteOriginFile: false,
-    }),
-    // Brotli compression
-    viteCompression({
-      algorithm: "brotliCompress",
-      ext: ".br",
-      threshold: 10240,
-      deleteOriginFile: false,
-    }),
-    // Bundle visualizer (only in analyze mode)
-    visualizer({
-      open: false,
-      gzipSize: true,
-      brotliSize: true,
-      filename: "dist/stats.html",
-    }),
-  ],
+  plugins: [react(), adminDevRedirect],
   build: {
     // Enable CSS code splitting
     cssCodeSplit: true,
@@ -60,14 +51,11 @@ export default defineConfig({
           // Swiper is only used on the project details page; keep it (and its
           // CSS) out of the entry instead of grouping it with the icons.
           if (id.includes("/swiper/")) return "swiper-vendor";
-          if (id.includes("/framer-motion/") || id.includes("/lottie-react/"))
-            return "animation-vendor";
-          if (
-            id.includes("/i18next") ||
-            id.includes("/react-i18next") ||
-            id.includes("/i18next-http-backend")
-          )
-            return "i18n-vendor";
+          // framer-motion is deliberately NOT grouped: the app uses
+          // LazyMotion + `m`, so Rollup can keep the small core in a shared
+          // chunk and load the animation features asynchronously. A single
+          // manual chunk would pull the whole library onto the first request.
+          if (id.includes("/i18next") || id.includes("/react-i18next")) return "i18n-vendor";
           if (id.includes("/lucide-react/")) return "ui-vendor";
           if (
             id.includes("/react-markdown/") ||

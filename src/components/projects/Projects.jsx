@@ -1,9 +1,8 @@
 import { useMemo } from "react";
 import ProjectCard from "./ProjectCard";
-import "./projects.css";
 import { useTranslation } from "react-i18next";
 import { PROJECTS_NS } from "../../i18n";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Workflow } from "lucide-react";
 
 const headerVariants = {
@@ -53,7 +52,7 @@ const Projects = () => {
 
   return (
     <section id="projects" className="w-full mx-auto my-16" aria-labelledby="projects-title">
-      <motion.div
+      <m.div
         className="flex items-center gap-4 mb-14 text-2xl sm:text-3xl md:text-4xl"
         variants={shouldReduceMotion ? undefined : headerVariants}
         initial={shouldReduceMotion ? false : "hidden"}
@@ -64,7 +63,7 @@ const Projects = () => {
         <h2 id="projects-title" className="title mb-0 leading-tight">
           {t("navigation.projects")}
         </h2>
-      </motion.div>
+      </m.div>
 
       <div
         className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
@@ -72,7 +71,7 @@ const Projects = () => {
         aria-labelledby="projects-title"
       >
         {myProjects.map((project, index) => (
-          <motion.div
+          <m.div
             key={project.slug}
             custom={index}
             variants={shouldReduceMotion ? undefined : cardVariants}
@@ -83,7 +82,7 @@ const Projects = () => {
             transition={{ duration: 0.25, ease: "easeOut" }}
           >
             <ProjectCard slug={project.slug} project={project} />
-          </motion.div>
+          </m.div>
         ))}
       </div>
     </section>

@@ -103,7 +103,7 @@ const Hero = () => {
             </div>
 
             <a
-              href={HERO_CONTENT.cvUrl}
+              href={t(HERO_CONTENT.cvUrlKey)}
               target="_blank"
               rel="noopener noreferrer"
               className="
@@ -121,7 +121,7 @@ const Hero = () => {
               onClick={() =>
                 // Example: external link click tracking.
                 external_link_click({
-                  url: HERO_CONTENT.cvUrl,
+                  url: t(HERO_CONTENT.cvUrlKey),
                   label: "Preview CV",
                   location: "hero",
                 })

@@ -5,42 +5,7 @@
   "tools": {
     "title": "Tools I've built",
     "copy": "Copy command",
-    "copied": "Copied",
-    "items": [
-      {
-        "slug": "sitebot-cli",
-        "name": "sitebot-cli",
-        "meta": "v1.3.3 on npm",
-        "description": "Audits a site from the terminal: SEO, AI crawler access, JSON-LD, broken links, and Core Web Vitals on mobile and desktop. Also runs as a GitHub Action.",
-        "command": "npx sitebot-cli yoursite.com",
-        "technologies": ["TypeScript", "Playwright", "GitHub Actions"],
-        "repo": "https://github.com/Abdelrahman5243/sitebot-cli",
-        "live": "https://abdelrahman5243.github.io/sitebot-cli/",
-        "liveLabel": "Docs"
-      },
-      {
-        "slug": "seeded-cards",
-        "name": "Seeded Cards",
-        "meta": "Live",
-        "description": "Turns a URL into an Open Graph image. The look comes from the title, so every post gets its own card and the same URL always returns the same image.",
-        "cardTitle": "Same title, new look",
-        "technologies": ["Cloudflare Workers", "Satori", "TypeScript"],
-        "repo": "https://github.com/Abdelrahman5243/seeded-cards",
-        "live": "https://seeded-cards.abdelrahman-ragab-abdelbaky.workers.dev/",
-        "liveLabel": "Try it"
-      },
-      {
-        "slug": "quirky-loaders",
-        "name": "Quirky Loaders",
-        "meta": "105 loaders",
-        "description": "Animated SVG loaders that show what is actually happening: packing an order, counting pills, dropping a map pin. Each one is about 1.5 KB, animates with no JavaScript or CSS, follows your theme colour, and exports to React, Vue, Svelte, Data URI or CSS.",
-        "preview": "loaders",
-        "technologies": ["Next.js", "TypeScript", "SVG / SMIL"],
-        "repo": "https://github.com/Abdelrahman5243/quirky-loaders",
-        "live": "https://quirky-loaders.vercel.app/",
-        "liveLabel": "Browse"
-      }
-    ]
+    "copied": "Copied"
   },
   "myRole": "My role"
 }

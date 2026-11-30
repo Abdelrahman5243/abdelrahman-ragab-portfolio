@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import FadeImage from "../skeleton/FadeImage";
 import { cloudinaryAt } from "../../utils/cloudinary";
@@ -32,7 +32,7 @@ const ThumbnailGallery = ({ images = [] }) => {
   return (
     <>
       {/* Thumbnail Gallery */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -44,7 +44,7 @@ const ThumbnailGallery = ({ images = [] }) => {
         </h3>
         <div className="flex gap-2 sm:gap-3 overflow-x-auto pb-2 scrollbar-hide px-2 sm:px-4">
           {images.map((image, index) => (
-            <motion.button
+            <m.button
               key={index}
               onClick={() => openLightbox(index)}
               whileHover={{ scale: 1.05 }}
@@ -59,16 +59,16 @@ const ThumbnailGallery = ({ images = [] }) => {
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-black/0 group-hover/thumb:bg-black/50 transition-colors duration-300" />
-            </motion.button>
+            </m.button>
           ))}
         </div>
-      </motion.div>
+      </m.div>
 
       {/* Lightbox Portal */}
       {createPortal(
         <AnimatePresence>
           {isOpen && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -91,7 +91,7 @@ const ThumbnailGallery = ({ images = [] }) => {
               </button>
 
               {/* Image */}
-              <motion.img
+              <m.img
                 key={currentIndex}
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
@@ -133,7 +133,7 @@ const ThumbnailGallery = ({ images = [] }) => {
                   </div>
                 </>
               )}
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>,
         document.body

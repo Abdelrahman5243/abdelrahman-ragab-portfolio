@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { GraduationCap, Award, Calendar, BookOpen } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
@@ -13,14 +13,14 @@ const Education = () => {
 
   return (
     <section id="education" className="my-16 w-full">
-      <motion.div
+      <m.div
         className="flex gap-3 items-center mb-8"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
         variants={sectionHeaderVariants}
       >
-        <motion.div
+        <m.div
           className="relative"
           whileHover={{
             rotate: [0, -10, 10, -10, 0],
@@ -34,13 +34,13 @@ const Education = () => {
             aria-hidden="true"
             size={36}
           />
-        </motion.div>
+        </m.div>
         <h2 className="font-bold text-2xl sm:text-3xl md:text-4xl text-light-title dark:text-dark-title">
           {education.title}
         </h2>
-      </motion.div>
+      </m.div>
 
-      <motion.div
+      <m.div
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-50px" }}
@@ -56,7 +56,7 @@ const Education = () => {
           overflow-hidden
         "
         >
-          <motion.h2
+          <m.h2
             className="
               text-lg sm:text-xl md:text-2xl
               font-bold text-light-title dark:text-dark-title 
@@ -65,9 +65,9 @@ const Education = () => {
             variants={listItemVariants}
           >
             {education.items[0]?.university}
-          </motion.h2>
+          </m.h2>
 
-          <motion.p
+          <m.p
             className="
               text-base sm:text-lg md:text-xl 
               text-light-subtitle dark:text-dark-subtitle 
@@ -76,12 +76,9 @@ const Education = () => {
             variants={listItemVariants}
           >
             Bachelor of Science in Computer Science
-          </motion.p>
+          </m.p>
 
-          <motion.div
-            className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6"
-            variants={listItemVariants}
-          >
+          <m.div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6" variants={listItemVariants}>
             <div
               className="
               flex items-center gap-3 p-3 rounded-lg
@@ -115,18 +112,18 @@ const Education = () => {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
-          <motion.div className="mb-6" variants={listItemVariants}>
+          <m.div className="mb-6" variants={listItemVariants}>
             <div className="flex items-center gap-2 mb-3">
               <BookOpen className="text-light-blue dark:text-dark-blue" size={20} />
               <h3 className="font-semibold text-base sm:text-lg text-light-title dark:text-dark-title">
                 {education.relevantCoursework}
               </h3>
             </div>
-            <motion.ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <m.ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {education.items[0]?.relevantCoursework.map((course, index) => (
-                <motion.li
+                <m.li
                   key={index}
                   variants={listItemVariants}
                   custom={index}
@@ -141,14 +138,14 @@ const Education = () => {
                 >
                   <span className="text-light-blue dark:text-dark-blue mt-1">•</span>
                   <span>{course}</span>
-                </motion.li>
+                </m.li>
               ))}
-            </motion.ul>
-          </motion.div>
+            </m.ul>
+          </m.div>
 
           <div className="h-px bg-light-border dark:bg-dark-border my-6" />
 
-          <motion.div variants={listItemVariants}>
+          <m.div variants={listItemVariants}>
             <div
               className="
               p-5 rounded-xl
@@ -197,9 +194,9 @@ const Education = () => {
                 {education.items[0]?.projectDescription}
               </p>
 
-              <motion.ul className="space-y-2 mb-4">
+              <m.ul className="space-y-2 mb-4">
                 {education.items[0]?.projectFeatures.map((feature, index) => (
-                  <motion.li
+                  <m.li
                     key={index}
                     variants={listItemVariants}
                     custom={index}
@@ -213,9 +210,9 @@ const Education = () => {
                   >
                     <span className="text-light-blue dark:text-dark-blue mt-1">-</span>
                     <span>{feature}</span>
-                  </motion.li>
+                  </m.li>
                 ))}
-              </motion.ul>
+              </m.ul>
 
               {education.items[0]?.projectNote && (
                 <p
@@ -231,9 +228,9 @@ const Education = () => {
                 </p>
               )}
             </div>
-          </motion.div>
+          </m.div>
         </div>
-      </motion.div>
+      </m.div>
     </section>
   );
 };

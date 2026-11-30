@@ -1,9 +1,9 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 const NotFound = () => {
   return (
     <section className="flex flex-col items-center pt-20 pb-10 px-4 text-center">
-      <motion.h1
+      <m.h1
         className="text-6xl sm:text-8xl md:text-9xl font-extrabold text-light-title dark:text-dark-title mb-6"
         animate={{ scale: [1, 1.2, 1] }}
         transition={{
@@ -14,24 +14,24 @@ const NotFound = () => {
         }}
       >
         404
-      </motion.h1>
-      <motion.h2
+      </m.h1>
+      <m.h2
         className="mt-4 text-2xl sm:text-3xl md:text-4xl leading-tight mb-6 dark:text-dark-title text-light-title"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 2, delay: 0.5 }}
       >
         Page Not Found
-      </motion.h2>
-      <motion.p
+      </m.h2>
+      <m.p
         className="text-base sm:text-lg md:text-xl leading-6 mb-8 dark:text-dark-subtitle text-light-subtitle"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 2, delay: 1 }}
       >
         Sorry, the page you are looking for does not exist.
-      </motion.p>
-      <motion.div
+      </m.p>
+      <m.div
         className="mt-6"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -43,7 +43,7 @@ const NotFound = () => {
         >
           Go Back Home
         </Link> */}
-      </motion.div>
+      </m.div>
     </section>
   );
 };

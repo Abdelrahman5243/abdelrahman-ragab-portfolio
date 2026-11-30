@@ -1,8 +1,33 @@
-# React + Vite
+# Abdelrahman Ragab — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite portfolio (English / Arabic, RTL). All content lives in Sanity;
+the site bundles it at build time and serves static files.
 
-Currently, two official plugins are available:
+## Commands
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Command                | What it does                                                    |
+| ---------------------- | --------------------------------------------------------------- |
+| `npm run dev`          | Pull content, then the site at <http://localhost:5173>          |
+| `npm run admin`        | Sanity Studio at <http://localhost:3333/admin>                  |
+| `npm run content:pull` | Generate content files from Sanity (also runs before dev/build) |
+| `npm run build`        | Pull content, build the site                                    |
+| `npm run build:cms`    | `build` + the studio into `dist/admin` (Vercel build command)   |
+| `npm run lint`         | ESLint                                                          |
+
+## Where things live
+
+| Path                       | Contents                                                                        |
+| -------------------------- | ------------------------------------------------------------------------------- |
+| `src/locales/{en,ar}/`     | UI labels only (buttons, section titles, form labels) — edit in code            |
+| `src/content/`             | **Generated** from Sanity: hero, projects, experience, education, tools, skills |
+| `public/articles/`         | **Generated** from Sanity: `index.json` + one `.md` per article                 |
+| `src/cms/`                 | Content shaping (shared with the pull) + Visual Editing preview                 |
+| `scripts/content-pull.mjs` | Sanity → generated files                                                        |
+| `studio/`                  | Sanity Studio (schemas, `/admin`) — see `studio/README.md`                      |
+
+Sanity is the only source of content: the generated folders are git-ignored
+and rebuilt by `content:pull` before every `dev` and `build`. Offline, `dev`
+keeps using the last pulled content. `src/i18n.js` merges the labels with the
+generated content, so components read everything through i18next.
+
+Visitors never contact Sanity, which keeps the first paint fast.

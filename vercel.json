@@ -12,8 +12,28 @@
   ],
   "rewrites": [
     {
+      "source": "/admin/(.*)",
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/studio",
+      "destination": "/admin",
+      "permanent": false
+    },
+    {
+      "source": "/studio/:path*",
+      "destination": "/admin/:path*",
+      "permanent": false
     }
   ]
 }

@@ -4,21 +4,28 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "npm run content:pull",
     "dev": "vite",
+    "prebuild": "npm run content:pull",
     "build": "vite build",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "content:pull": "node --env-file-if-exists=.env scripts/content-pull.mjs",
+    "build:cms": "npm run build && npm run build:admin",
+    "admin": "npm --prefix studio run dev",
+    "build:admin": "npm --prefix studio ci && npm --prefix studio run build -- ../dist/admin --yes"
   },
   "dependencies": {
     "@formspree/react": "^2.5.1",
+    "@sanity/client": "^7.28.0",
+    "@sanity/react-loader": "^1.11.22",
+    "@sanity/visual-editing": "^4.0.3",
     "@tailwindcss/typography": "^0.5.19",
     "framer-motion": "^11.3.21",
     "highlight.js": "^11.11.1",
     "i18next": "^23.12.2",
-    "i18next-http-backend": "^4.0.0",
-    "lottie-react": "^2.4.0",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
     "react-copy-to-clipboard": "^5.1.0",
@@ -26,6 +33,7 @@
     "react-helmet-async": "^3.0.0",
     "react-i18next": "^15.0.0",
     "react-icons": "^5.7.0",
+    "react-is": "^18.3.1",
     "react-markdown": "^10.1.0",
     "react-router": "^6.26.0",
     "react-router-dom": "^6.26.0",
@@ -34,6 +42,7 @@
     "rehype-highlight": "^7.0.2",
     "rehype-slug": "^6.0.0",
     "remark-gfm": "^4.0.1",
+    "styled-components": "^6.7.0",
     "swiper": "^14.0.0",
     "vaul": "1.1.2"
   },
@@ -48,14 +57,10 @@
     "eslint-plugin-react": "^7.34.3",
     "eslint-plugin-react-hooks": "^4.6.2",
     "eslint-plugin-react-refresh": "^0.4.7",
-    "i18next-chained-backend": "^4.6.2",
-    "i18next-localstorage-backend": "^4.2.0",
     "postcss": "^8.4.41",
     "prettier": "^3.9.6",
-    "rollup-plugin-visualizer": "^6.0.5",
     "tailwindcss": "^3.4.7",
     "terser": "^5.44.1",
-    "vite": "^7.2.7",
-    "vite-plugin-compression": "^0.5.1"
+    "vite": "^7.2.7"
   }
 }

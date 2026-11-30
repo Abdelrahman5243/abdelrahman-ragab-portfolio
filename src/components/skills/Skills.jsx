@@ -1,7 +1,8 @@
 import { useRef, lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
-import { motion, useInView } from "framer-motion";
-import { mySkills } from "./skillsData.js";
+import { m, useInView } from "framer-motion";
+import skills from "../../content/skills.json";
+import { usePreview } from "../../cms/previewStore";
 
 const TechMarquee = lazy(() => import("./TechMarquee"));
 import {
@@ -18,17 +19,18 @@ import {
   Heart,
 } from "lucide-react";
 
+// Keyed by the `icon` value chosen in Sanity (see studio skillCategory).
 const categoryIcons = {
-  "Core Languages": Code2,
-  "Frameworks & Libraries": Layers,
-  Styling: Palette,
-  "GraphQL & API": Zap,
-  "Routing & i18n": Globe,
-  "E-Commerce & CMS": ShoppingCart,
-  "Animation & UI": Sparkles,
-  "Data & Charts": BarChart2,
-  Tooling: Wrench,
-  "Soft Skills": Heart,
+  code: Code2,
+  layers: Layers,
+  palette: Palette,
+  zap: Zap,
+  globe: Globe,
+  cart: ShoppingCart,
+  sparkles: Sparkles,
+  chart: BarChart2,
+  wrench: Wrench,
+  heart: Heart,
 };
 
 const groupVariants = {
@@ -54,10 +56,13 @@ const Skills = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const isAr = i18n.language === "ar";
+  // Live drafts inside Sanity Visual Editing; the content pulled at build time
+  // everywhere else.
+  const mySkills = usePreview("skills") ?? skills;
 
   return (
     <section id="skills" ref={ref} className="my-16 w-full" aria-labelledby="skills-title">
-      <motion.div
+      <m.div
         className="flex gap-4 items-center mb-10"
         initial={{ opacity: 0, y: -20 }}
         animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
@@ -67,15 +72,15 @@ const Skills = () => {
         <h2 id="skills-title" className="title mb-0">
           {t("skillsTitle")}
         </h2>
-      </motion.div>
+      </m.div>
 
       <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 gap-5">
         {mySkills.map((group, gi) => {
-          const Icon = categoryIcons[group.category] ?? Code2;
+          const Icon = categoryIcons[group.icon] ?? Code2;
           const label = isAr ? group.categoryAr : group.category;
 
           return (
-            <motion.div
+            <m.div
               key={group.category}
               custom={gi}
               variants={groupVariants}
@@ -119,7 +124,7 @@ const Skills = () => {
               {/* Skill list */}
               <ul className="relative flex flex-col gap-2">
                 {group.items.map((skill, si) => (
-                  <motion.li
+                  <m.li
                     key={skill}
                     custom={gi * 6 + si}
                     variants={itemVariants}
@@ -129,10 +134,10 @@ const Skills = () => {
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-light-blue/60 dark:bg-dark-blue/60 flex-shrink-0" />
                     {skill}
-                  </motion.li>
+                  </m.li>
                 ))}
               </ul>
-            </motion.div>
+            </m.div>
           );
         })}
       </div>
