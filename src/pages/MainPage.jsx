@@ -1,6 +1,13 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import Hero from "../components/hero/Hero";
 import SEO from "../components/SEO";
+import {
+  ArticleListSkeleton,
+  ChipsSectionSkeleton,
+  ListSectionSkeleton,
+  PageSkeleton,
+  ProjectsSkeleton,
+} from "../components/skeleton/Skeleton";
 
 // Keep below-the-fold code and network requests out of the initial mobile
 // render. The import starts only when a section is close to the viewport.
@@ -12,7 +19,7 @@ const ToolsStrip = lazy(() => import("../components/tools/ToolsStrip"));
 const ArticleSection = lazy(() => import("../components/article/ArticleSection"));
 const Contact = lazy(() => import("../components/contact/Contact"));
 
-const DeferredSection = ({ children, minHeight }) => {
+const DeferredSection = ({ children, minHeight, skeleton }) => {
   const ref = useRef(null);
   const [active, setActive] = useState(false);
 
@@ -37,7 +44,9 @@ const DeferredSection = ({ children, minHeight }) => {
   // The fallback keeps the reserved height so nothing shifts while code loads.
   return (
     <div ref={ref} className={active ? "" : minHeight}>
-      {active ? <Suspense fallback={<div className={minHeight} />}>{children}</Suspense> : null}
+      {active ? (
+        <Suspense fallback={<div className={minHeight}>{skeleton}</div>}>{children}</Suspense>
+      ) : null}
     </div>
   );
 };
@@ -52,31 +61,31 @@ function MainPage() {
       />
       <Hero />
       <div className="divider"></div>
-      <DeferredSection minHeight="min-h-[1230px]">
+      <DeferredSection minHeight="min-h-[1230px]" skeleton={<ChipsSectionSkeleton />}>
         <Skills />
       </DeferredSection>
       <div className="divider"></div>
-      <DeferredSection minHeight="min-h-[1650px]">
+      <DeferredSection minHeight="min-h-[1650px]" skeleton={<ListSectionSkeleton rows={4} />}>
         <Experience />
       </DeferredSection>
       <div className="divider"></div>
-      <Suspense fallback={<div className="min-h-[2900px]" />}>
+      <Suspense fallback={<ProjectsSkeleton />}>
         <Projects />
       </Suspense>
       <div className="divider"></div>
-      <DeferredSection minHeight="min-h-[390px]">
+      <DeferredSection minHeight="min-h-[390px]" skeleton={<PageSkeleton />}>
         <ToolsStrip />
       </DeferredSection>
       <div className="divider"></div>
-      <DeferredSection minHeight="min-h-[1030px]">
+      <DeferredSection minHeight="min-h-[1030px]" skeleton={<ListSectionSkeleton rows={3} />}>
         <Education />
       </DeferredSection>
       <div className="divider"></div>
-      <DeferredSection minHeight="min-h-[560px]">
+      <DeferredSection minHeight="min-h-[560px]" skeleton={<ArticleListSkeleton />}>
         <ArticleSection showAll={false} />
       </DeferredSection>
       <div className="divider"></div>
-      <DeferredSection minHeight="min-h-[560px]">
+      <DeferredSection minHeight="min-h-[560px]" skeleton={<PageSkeleton />}>
         <Contact />
       </DeferredSection>
     </>

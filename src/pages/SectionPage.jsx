@@ -1,5 +1,10 @@
 import { lazy, Suspense } from "react";
 import SEO from "../components/SEO";
+import {
+  ListSectionSkeleton,
+  ProjectsSkeleton,
+  PageSkeleton,
+} from "../components/skeleton/Skeleton";
 
 const Experience = lazy(() => import("../components/experience/Experience"));
 const Projects = lazy(() => import("../components/projects/Projects"));
@@ -32,21 +37,22 @@ const seoBySection = {
   },
 };
 
-const SectionLoader = () => (
-  <div className="w-full min-h-[60vh] flex justify-center items-center">
-    <div className="loader"></div>
-  </div>
-);
+const skeletons = {
+  experience: () => <ListSectionSkeleton rows={3} />,
+  projects: () => <ProjectsSkeleton />,
+  contact: () => <PageSkeleton />,
+};
 
 const SectionPage = ({ section }) => {
   const Section = sections[section];
+  const Fallback = skeletons[section];
 
   if (!Section) return null;
 
   return (
     <>
       <SEO {...seoBySection[section]} />
-      <Suspense fallback={<SectionLoader />}>
+      <Suspense fallback={<Fallback />}>
         <Section />
       </Suspense>
     </>

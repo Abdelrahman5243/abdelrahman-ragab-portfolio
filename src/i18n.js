@@ -4,15 +4,39 @@ import HttpApi from "i18next-http-backend";
 import ChainedBackend from "i18next-chained-backend";
 import LocalStorageBackend from "i18next-localstorage-backend";
 
-const localeModules = import.meta.glob("./locales/*/*.json", { eager: true });
+// UI strings (hero, navigation, …) are small and bundled for both languages,
+// so i18next initialises synchronously and the first render already shows the
+// real content — no loading state for static text. Only the large project list
+// (~100 kB for both languages) lives in its own namespace and is fetched when a
+// component that needs it renders (it suspends to a skeleton meanwhile).
+const uiModules = import.meta.glob(["./locales/*/*.json", "!./locales/*/projectsList.json"], {
+  eager: true,
+  import: "default",
+});
+const listLoaders = import.meta.glob("./locales/*/projectsList.json", { import: "default" });
+
+export const PROJECTS_NS = "projectsList";
 
 const mergeLocale = (lang) =>
-  Object.entries(localeModules)
-    .filter(([path]) => path.startsWith(`./locales/${lang}/`))
-    .reduce((acc, [, mod]) => ({ ...acc, ...mod.default }), {});
+  Object.assign(
+    {},
+    ...Object.entries(uiModules)
+      .filter(([path]) => path.startsWith(`./locales/${lang}/`))
+      .map(([, data]) => data)
+  );
 
-const enStatic = mergeLocale("en");
-const arStatic = mergeLocale("ar");
+// Minimal i18next backend for the lazily imported project list.
+const StaticBackend = {
+  type: "backend",
+  init() {},
+  read(lng, ns, callback) {
+    const load = listLoaders[`./locales/${lng}/${ns}.json`];
+    if (!load) return callback(null, {});
+    load()
+      .then((data) => callback(null, data))
+      .catch((err) => callback(err, null));
+  },
+};
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 const USE_STATIC_DATA = import.meta.env.VITE_USE_STATIC_DATA === "true";
@@ -22,19 +46,26 @@ const savedLanguage = localStorage.getItem("language") || "en";
 const instance = i18n.createInstance();
 
 if (USE_STATIC_DATA) {
-  instance.use(initReactI18next).init({
-    resources: {
-      en: { main: enStatic },
-      ar: { main: arStatic },
-    },
-    lng: savedLanguage,
-    fallbackLng: "en",
-    interpolation: { escapeValue: false },
-    load: "languageOnly",
-    react: { useSuspense: true },
-    ns: ["main"],
-    defaultNS: "main",
-  });
+  instance
+    .use(StaticBackend)
+    .use(initReactI18next)
+    .init({
+      resources: {
+        en: { main: mergeLocale("en") },
+        ar: { main: mergeLocale("ar") },
+      },
+      // Keep using the backend for namespaces missing from `resources`.
+      partialBundledLanguages: true,
+      // Initialise synchronously from the bundled resources.
+      initImmediate: false,
+      lng: savedLanguage,
+      fallbackLng: "en",
+      interpolation: { escapeValue: false },
+      load: "languageOnly",
+      react: { useSuspense: true },
+      ns: ["main"],
+      defaultNS: "main",
+    });
 } else {
   instance
     // Use chained backend: localStorage cache -> HTTP fallback

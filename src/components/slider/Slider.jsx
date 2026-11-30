@@ -1,43 +1,14 @@
-import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "./slider.css";
-import SkeletonLoader from "../spinner/SkeletonLoader";
+import FadeImage from "../skeleton/FadeImage";
+import { cloudinaryAt, cloudinarySrcSet } from "../../utils/cloudinary";
 
 const Slider = ({ project, language }) => {
   const projectImages = project.screens_url || [];
-  const imagesKey = projectImages.join("|");
-  const [loading, setLoading] = useState(new Array(projectImages.length).fill(true));
-  const [error, setError] = useState(new Array(projectImages.length).fill(false));
-
-  useEffect(() => {
-    setLoading(new Array(projectImages.length).fill(true));
-    setError(new Array(projectImages.length).fill(false));
-  }, [imagesKey, projectImages.length]);
-
-  const handleImageLoad = (index) => {
-    setLoading((prev) => {
-      const updated = [...prev];
-      updated[index] = false;
-      return updated;
-    });
-  };
-
-  const handleImageError = (index) => {
-    setError((prev) => {
-      const updated = [...prev];
-      updated[index] = true;
-      return updated;
-    });
-    setLoading((prev) => {
-      const updated = [...prev];
-      updated[index] = false;
-      return updated;
-    });
-  };
 
   return (
     <Swiper
@@ -53,25 +24,20 @@ const Slider = ({ project, language }) => {
     >
       {projectImages.map((img, index) => (
         <SwiperSlide key={img} className="mx-auto w-full">
-          <div className="relative w-full h-full md:min-h-[400px] flex justify-center items-center">
-            {(loading[index] || error[index]) && (
-              <div className="z-10 flex justify-center items-center bg-gray-100">
-                <SkeletonLoader />
-              </div>
-            )}
-            {!error[index] && (
-              <img
-                src={img}
-                alt={`Design ${index + 1}`}
-                width={1280}
-                height={720}
-                className={`w-full h-auto transition-opacity duration-300 rounded-lg ${
-                  loading[index] ? "opacity-0" : "opacity-100"
-                }`}
-                onLoad={() => handleImageLoad(index)}
-                onError={() => handleImageError(index)}
-              />
-            )}
+          {/* aspect-video reserves the slide's height before the image loads,
+              so the shimmer has a size and the page doesn't jump. */}
+          <div className="relative w-full aspect-video max-h-[500px] overflow-hidden rounded-lg">
+            <FadeImage
+              src={cloudinaryAt(img, 1600)}
+              srcSet={cloudinarySrcSet(img, [800, 1200, 1600, 2000])}
+              sizes="(min-width: 1440px) 1300px, 92vw"
+              alt={`Design ${index + 1}`}
+              loading={index === 0 ? "eager" : "lazy"}
+              width={1280}
+              height={720}
+              className="w-full h-full object-cover object-top rounded-lg"
+              placeholderClassName="rounded-lg"
+            />
           </div>
         </SwiperSlide>
       ))}

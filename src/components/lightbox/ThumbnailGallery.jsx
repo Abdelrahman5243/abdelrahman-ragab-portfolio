@@ -2,6 +2,8 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import FadeImage from "../skeleton/FadeImage";
+import { cloudinaryAt } from "../../utils/cloudinary";
 
 const ThumbnailGallery = ({ images = [] }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -50,8 +52,8 @@ const ThumbnailGallery = ({ images = [] }) => {
               className="flex-shrink-0 relative overflow-hidden rounded-lg border-2 border-transparent group/thumb"
               aria-label={`View image ${index + 1} of ${images.length}`}
             >
-              <img
-                src={image}
+              <FadeImage
+                src={cloudinaryAt(image, 200)}
                 alt={`Thumbnail ${index + 1}`}
                 className="w-20 sm:w-24 h-20 sm:h-24 object-cover"
                 loading="lazy"
@@ -95,7 +97,7 @@ const ThumbnailGallery = ({ images = [] }) => {
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.9, opacity: 0 }}
                 transition={{ duration: 0.25 }}
-                src={images[currentIndex]}
+                src={cloudinaryAt(images[currentIndex], 2000)}
                 alt={`Gallery ${currentIndex + 1}`}
                 onClick={(e) => e.stopPropagation()}
                 className="max-w-[85vw] max-h-[85vh] object-contain rounded-lg"

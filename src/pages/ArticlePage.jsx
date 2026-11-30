@@ -11,6 +11,7 @@ import { useActiveHeading } from "../hooks/useActiveHeading";
 import SEO from "../components/SEO";
 import "highlight.js/styles/github-dark.css";
 import { fetchArticleBySlug } from "../services/articleService";
+import { ArticlePageSkeleton } from "../components/skeleton/Skeleton";
 import { cardAt, cardSrcSet, isCard, ogCard } from "../utils/cardImage";
 
 const BANNER = {
@@ -73,7 +74,7 @@ export default function ArticlePage() {
     setHeadings(list);
   }, [article?.markdown]);
 
-  if (loading) return <div className="loader"></div>;
+  if (loading) return <ArticlePageSkeleton />;
 
   const { title, markdown, tags, cover, "short-description": shortDescription } = article || {};
 
@@ -98,7 +99,7 @@ export default function ArticlePage() {
         <section className="prose break-words dark:prose-invert">
           {cover && (
             <div
-              className="w-full overflow-hidden rounded-xl mb-8 not-prose
+              className="shimmer w-full overflow-hidden rounded-xl mb-8 not-prose
                          aspect-[3/2] sm:aspect-[16/7] lg:aspect-[1200/500]"
             >
               <picture>
@@ -122,7 +123,7 @@ export default function ArticlePage() {
                   height={500}
                   fetchPriority="high"
                   decoding="async"
-                  className="h-full w-full object-cover"
+                  className="relative z-[1] h-full w-full object-cover"
                 />
               </picture>
             </div>

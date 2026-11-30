@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+import FadeImage from "../skeleton/FadeImage";
 import { cardAt, cardSrcSet, isCard } from "../../utils/cardImage";
 
 // Covers are Open Graph cards (1200×630), so thumbnails keep that ratio.
@@ -26,13 +27,12 @@ const ArticleCard = ({ article, index, readLabel }) => {
 
       {cover && (
         <div className="relative overflow-hidden rounded-lg w-24 sm:w-40 md:w-52 aspect-[40/21] border border-light-border dark:border-dark-border bg-light-primary dark:bg-dark-primary">
-          <img
+          <FadeImage
             src={cardAt(cover, THUMB)}
             srcSet={isCard(cover) ? cardSrcSet(cover, THUMB_WIDTHS, RATIO) : undefined}
             sizes="(min-width: 768px) 208px, (min-width: 640px) 160px, 96px"
             alt=""
             loading="lazy"
-            decoding="async"
             width={THUMB.w}
             height={THUMB.h}
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"

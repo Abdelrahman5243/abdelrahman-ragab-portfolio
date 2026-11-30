@@ -2,64 +2,6 @@ html {
   scroll-behavior: smooth;
 }
 
-.loader {
-  width: fit-content;
-  font-size: 40px;
-  font-family: system-ui, sans-serif;
-  font-weight: bold;
-  text-transform: uppercase;
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(15 23 42 / 0.85);
-  background:
-    conic-gradient(from -135deg at 100% 50%, rgb(var(--accent-light-rgb)) 90deg, transparent 0) text
-      no-repeat,
-    conic-gradient(from -135deg at 1lh 50%, transparent 90deg, rgb(var(--accent-light-rgb)) 0) text
-      no-repeat;
-  animation: l6 2s linear infinite;
-}
-.dark .loader {
-  -webkit-text-stroke: 1px rgb(248 250 252 / 0.9);
-  background:
-    conic-gradient(from -135deg at 100% 50%, rgb(var(--accent-dark-rgb)) 90deg, transparent 0) text
-      no-repeat,
-    conic-gradient(from -135deg at 1lh 50%, transparent 90deg, rgb(var(--accent-dark-rgb)) 0) text
-      no-repeat;
-}
-
-.loader:before {
-  content: "Loading";
-}
-
-@keyframes l6 {
-  0% {
-    background-size: 0 200%;
-    background-position:
-      0 0,
-      100% 0;
-  }
-
-  50% {
-    background-size: calc(60% + 0.5lh) 200%;
-    background-position:
-      0 0,
-      100% 0;
-  }
-
-  50.01% {
-    background-size: calc(60% + 0.5lh) 200%;
-    background-position:
-      0 100%,
-      100% 100%;
-  }
-
-  100% {
-    background-size: 0 200%;
-    background-position:
-      0 100%,
-      100% 100%;
-  }
-}
-
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -80,4 +22,70 @@ html {
 
 .swiper-slide.swiper-slide-active.mx-auto.w-full {
   margin-left: 0 !important;
+}
+
+/* ---------------------------------------------------------------------------
+   Shimmer skeleton — one theme-aware primitive used by every loading state.
+   The highlight is a transformed pseudo-element, so the animation runs on the
+   compositor and never triggers layout or paint of the content around it.
+--------------------------------------------------------------------------- */
+/* :where() keeps specificity at zero so utilities like `absolute` win. */
+:where(.shimmer, .shimmer-static) {
+  position: relative;
+}
+.shimmer,
+.shimmer-static {
+  overflow: hidden;
+  isolation: isolate;
+  /* A faint tint of the title colour over the surface, so the block is
+     visible on both the page background and white/dark cards. */
+  background-color: #ececee;
+  background-color: color-mix(in srgb, var(--light-title) 7%, var(--light-secondary));
+  border-radius: 0.5rem;
+}
+.dark .shimmer,
+.dark .shimmer-static {
+  background-color: #26262b;
+  background-color: color-mix(in srgb, var(--dark-title) 7%, var(--dark-secondary));
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.045) 50%, transparent 100%);
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+.dark .shimmer::after {
+  background: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.06) 50%, transparent 100%);
+}
+[dir="rtl"] .shimmer::after {
+  animation-name: shimmer-rtl;
+}
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes shimmer-rtl {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer::after {
+    animation: none;
+  }
+}
+
+/* Images fade in over their shimmer instead of popping in. */
+.img-fade {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.img-fade.is-loaded {
+  opacity: 1;
 }

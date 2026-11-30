@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { PROJECTS_NS } from "../../i18n";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import "swiper/css";
@@ -8,8 +9,8 @@ import { ChevronLeft, ChevronRight, Layers } from "lucide-react";
 import ProjectCard from "./ProjectCard";
 
 const RelatedProjects = ({ currentSlug }) => {
-  const { t, i18n } = useTranslation("main");
-  const projectsData = t("projects", { returnObjects: true });
+  const { t, i18n } = useTranslation(["main", PROJECTS_NS]);
+  const projectsData = t("projects", { ns: PROJECTS_NS, returnObjects: true });
 
   const current = projectsData.find((p) => p.slug === currentSlug);
   const others = projectsData.filter((p) => p.slug !== currentSlug);

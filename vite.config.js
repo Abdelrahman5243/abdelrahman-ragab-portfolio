@@ -40,11 +40,26 @@ export default defineConfig({
         // runtime is explicitly grouped with React so it cannot pull a
         // markdown or animation chunk into the initial mobile request.
         manualChunks(id) {
+          // Rollup's shared CommonJS helper otherwise lands in whichever
+          // vendor chunk claims it first (it was form-vendor), forcing that
+          // chunk onto the initial request.
+          if (id.includes("commonjsHelpers")) return "react-vendor";
           if (!id.includes("node_modules")) return;
+          // Must run before the React check: "@formspree/react/" also
+          // contains "/react/" and was being bundled into react-vendor.
+          if (id.includes("/@formspree/")) return "form-vendor";
           // Rollup can otherwise place React's JSX runtime in the first
           // package chunk it encounters (previously Framer Motion).
-          if (id.includes("/react/") || id.includes("/react-dom/") || id.includes("/react-router"))
+          if (
+            id.includes("/react/") ||
+            id.includes("/react-dom/") ||
+            id.includes("/scheduler/") ||
+            id.includes("/react-router")
+          )
             return "react-vendor";
+          // Swiper is only used on the project details page; keep it (and its
+          // CSS) out of the entry instead of grouping it with the icons.
+          if (id.includes("/swiper/")) return "swiper-vendor";
           if (id.includes("/framer-motion/") || id.includes("/lottie-react/"))
             return "animation-vendor";
           if (
@@ -53,7 +68,7 @@ export default defineConfig({
             id.includes("/i18next-http-backend")
           )
             return "i18n-vendor";
-          if (id.includes("/swiper/") || id.includes("/lucide-react/")) return "ui-vendor";
+          if (id.includes("/lucide-react/")) return "ui-vendor";
           if (
             id.includes("/react-markdown/") ||
             id.includes("/remark-gfm/") ||
@@ -61,7 +76,6 @@ export default defineConfig({
             id.includes("/highlight.js/")
           )
             return "markdown-vendor";
-          if (id.includes("/@formspree/")) return "form-vendor";
         },
         // Optimize chunk file names
         chunkFileNames: "assets/js/[name]-[hash].js",

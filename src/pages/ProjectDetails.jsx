@@ -8,6 +8,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { PROJECTS_NS } from "../i18n";
 import { motion } from "framer-motion";
 import Slider from "../components/slider/Slider";
 import ThumbnailGallery from "../components/lightbox/ThumbnailGallery";
@@ -67,8 +68,8 @@ const RichText = ({ text }) => {
 
 const ProjectDetails = () => {
   const { slug } = useParams();
-  const { i18n, t } = useTranslation("main");
-  const projectsData = t("projects", { returnObjects: true });
+  const { i18n, t } = useTranslation(["main", PROJECTS_NS]);
+  const projectsData = t("projects", { ns: PROJECTS_NS, returnObjects: true });
   const projectData = projectsData.find((project) => project.slug === slug);
 
   if (!projectData) return null;

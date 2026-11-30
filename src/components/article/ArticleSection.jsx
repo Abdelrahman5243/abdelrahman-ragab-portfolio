@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, BookOpenText } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import ArticleCard from "./ArticleCard";
+import { ArticleListSkeleton } from "../skeleton/Skeleton";
 import SEO from "../SEO";
 import { useTranslationMode } from "../../hooks/useTranslationMode";
 import { fetchAllArticles } from "../../services/articleService";
@@ -56,7 +57,7 @@ const ArticleSection = ({ showAll }) => {
     return (
       <>
         {seo}
-        <div className="loader"></div>
+        <ArticleListSkeleton rows={showAll ? 5 : HOME_COUNT} />
       </>
     );
   if (!articles || articles.length === 0) return seo || null;

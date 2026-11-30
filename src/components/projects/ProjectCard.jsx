@@ -1,15 +1,13 @@
-import { useState } from "react";
 import { Github, ExternalLink, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import SkeletonLoader from "../spinner/SkeletonLoader";
+import FadeImage from "../skeleton/FadeImage";
+import { cloudinaryAt, cloudinarySrcSet } from "../../utils/cloudinary";
 import { external_link_click } from "../../analytics";
 
 const ProjectCard = ({ project, slug }) => {
   const { i18n } = useTranslation("main");
   const language = i18n.language;
-  const [imageLoaded, setImageLoaded] = useState(false);
-  const [imageError, setImageError] = useState(false);
 
   return (
     <Link
@@ -25,23 +23,17 @@ const ProjectCard = ({ project, slug }) => {
       "
     >
       <div className="w-full h-40 sm:h-48 md:h-56 lg:h-64 overflow-hidden relative">
-        {(!imageLoaded || imageError) && (
-          <div className="absolute inset-0 z-10">
-            <SkeletonLoader />
-          </div>
-        )}
-        {!imageError && (
-          <img
-            src={project.image_url}
-            alt={project.title}
-            width={1280}
-            height={720}
-            className="object-cover w-full h-full transition-transform duration-500 ease-in-out group-hover:scale-105"
-            loading="lazy"
-            onLoad={() => setImageLoaded(true)}
-            onError={() => setImageError(true)}
-          />
-        )}
+        <FadeImage
+          src={cloudinaryAt(project.image_url, 800)}
+          srcSet={cloudinarySrcSet(project.image_url, [480, 800, 1200])}
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          alt={project.title}
+          width={1280}
+          height={720}
+          loading="lazy"
+          className="object-cover w-full h-full transition-[transform,opacity] duration-500 ease-in-out group-hover:scale-105"
+          placeholderClassName="rounded-none"
+        />
 
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/25 to-transparent pointer-events-none" />
 

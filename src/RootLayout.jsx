@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { Outlet } from "react-router-dom";
 import Header from "./components/header/Header";
 import Footer from "./components/footer/Footer";
 import ScrollProgressBar from "./components/ScrollProgressBar";
 import ScrollToTop from "./components/ScrollToTop";
 import { ChevronUp } from "lucide-react";
+import { PageSkeleton } from "./components/skeleton/Skeleton";
 
 const RootLayout = () => {
   const [showScrollButton, setShowScrollButton] = useState(false);
@@ -45,7 +46,9 @@ const RootLayout = () => {
         className="relative mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12 min-h-screen flex flex-col justify-between"
       >
         <main>
-          <Outlet />
+          <Suspense fallback={<PageSkeleton />}>
+            <Outlet />
+          </Suspense>
         </main>
         <div>
           <div className="divider"></div>
