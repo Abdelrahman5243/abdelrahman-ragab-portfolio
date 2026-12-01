@@ -1,27 +1,17 @@
-import { useState, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { localizePath, useLang } from "../i18n/locale";
 
 export const useTranslationMode = () => {
-  const { i18n, t } = useTranslation();
-  const [currentLang, setCurrentLang] = useState(localStorage.getItem("language") || "en");
-  const [isLoading, setIsLoading] = useState(false);
-
-  useEffect(() => {
-    setIsLoading(true);
-    i18n.changeLanguage(currentLang).then(() => {
-      document.body.classList.toggle("arabic", currentLang === "ar");
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
-      setIsLoading(false);
-    });
-  }, [currentLang, i18n]);
+  const { t } = useTranslation();
+  const currentLang = useLang();
+  const navigate = useNavigate();
+  const { pathname, search, hash } = useLocation();
 
   const toggleLanguage = () => {
-    const newLang = currentLang === "en" ? "ar" : "en";
-    localStorage.setItem("language", newLang);
-    setCurrentLang(newLang);
-    setIsLoading(true);
+    const next = currentLang === "en" ? "ar" : "en";
+    navigate(`${localizePath(pathname, next)}${search}${hash}`, { preventScrollReset: true });
   };
 
-  return { currentLang, toggleLanguage, t, isLoading };
+  return { currentLang, toggleLanguage, t };
 };

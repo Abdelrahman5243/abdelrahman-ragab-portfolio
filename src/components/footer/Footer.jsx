@@ -1,8 +1,10 @@
 import { useTranslation } from "react-i18next";
 import { HashLink } from "react-router-hash-link";
+import { useLocalePath } from "../../i18n/locale";
 
 const Footer = () => {
   const { t } = useTranslation();
+  const localePath = useLocalePath();
 
   const NAV_ITEMS = [
     { label: t("navigation.about"), href: "/#about" },
@@ -20,7 +22,7 @@ const Footer = () => {
         {NAV_ITEMS.map((item, index) => (
           <li key={index}>
             <HashLink
-              to={item.href}
+              to={localePath(item.href)}
               className="hover:underline hover:text-light-title dark:hover:text-dark-title transition-colors"
             >
               {item.label}

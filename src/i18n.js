@@ -1,5 +1,6 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
+import { langFromPath, preferredLang } from "./i18n/locale";
 
 // Two sources, both bundled so i18next initialises synchronously and the
 // first render already shows real content (no loading state for the hero):
@@ -48,7 +49,7 @@ const StaticBackend = {
   },
 };
 
-const savedLanguage = localStorage.getItem("language") || "en";
+const initialLanguage = langFromPath(window.location.pathname) || preferredLang();
 
 const instance = i18n.createInstance();
 
@@ -64,7 +65,7 @@ instance
     partialBundledLanguages: true,
     // Initialise synchronously from the bundled resources.
     initAsync: false,
-    lng: savedLanguage,
+    lng: initialLanguage,
     fallbackLng: "en",
     interpolation: { escapeValue: false },
     load: "languageOnly",

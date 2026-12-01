@@ -1,5 +1,6 @@
 import { Github, ExternalLink, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useLocalePath } from "../../i18n/locale";
 import { useTranslation } from "react-i18next";
 import FadeImage from "../skeleton/FadeImage";
 import { cloudinaryAt, cloudinarySrcSet } from "../../utils/cloudinary";
@@ -8,10 +9,11 @@ import { external_link_click } from "../../analytics";
 const ProjectCard = ({ project, slug }) => {
   const { i18n } = useTranslation("main");
   const language = i18n.language;
+  const localePath = useLocalePath();
 
   return (
     <Link
-      to={`/project-details/${slug}`}
+      to={localePath(`/project-details/${slug}`)}
       aria-labelledby={`project-${slug}-title`}
       aria-describedby={`project-${slug}-description`}
       className="

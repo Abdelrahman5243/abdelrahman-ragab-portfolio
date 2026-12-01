@@ -1,4 +1,6 @@
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, useLayoutEffect, Suspense } from "react";
+import { useTranslation } from "react-i18next";
+import { saveLang, useLang } from "./i18n/locale";
 import { Outlet } from "react-router-dom";
 import Header from "./components/header/Header";
 import Footer from "./components/footer/Footer";
@@ -7,7 +9,21 @@ import ScrollToTop from "./components/ScrollToTop";
 import { ChevronUp } from "lucide-react";
 import { PageSkeleton } from "./components/skeleton/Skeleton";
 
+const useSyncLanguage = () => {
+  const lang = useLang();
+  const { i18n } = useTranslation();
+
+  useLayoutEffect(() => {
+    if (i18n.language !== lang) i18n.changeLanguage(lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.body.classList.toggle("arabic", lang === "ar");
+    saveLang(lang);
+  }, [lang, i18n]);
+};
+
 const RootLayout = () => {
+  useSyncLanguage();
   const [showScrollButton, setShowScrollButton] = useState(false);
 
   useEffect(() => {

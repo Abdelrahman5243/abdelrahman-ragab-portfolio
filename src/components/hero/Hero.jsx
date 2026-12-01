@@ -1,11 +1,13 @@
 import { useTranslation } from "react-i18next";
 import { HashLink } from "react-router-hash-link";
+import { useLocalePath } from "../../i18n/locale";
 import { HERO_CONTENT } from "./heroContent.js";
 import { ExternalLink, MapPin, ArrowDown } from "lucide-react";
 import { external_link_click, button_click } from "../../analytics";
 
 const Hero = () => {
   const { t } = useTranslation("main");
+  const localePath = useLocalePath();
 
   return (
     <section id="about" aria-labelledby="hero-title" className="flex flex-col items-center px-4">
@@ -81,7 +83,7 @@ const Hero = () => {
           <div className="flex m-auto gap-4 mb-8 max-w-max mt-6 flex-wrap justify-center">
             <div>
               <HashLink
-                to="/#projects"
+                to={localePath("/#projects")}
                 className="
                   relative py-3 px-8
                   bg-light-blue dark:bg-dark-blue

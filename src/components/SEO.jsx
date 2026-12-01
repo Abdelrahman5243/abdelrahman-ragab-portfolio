@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
+import { LANGS, localizePath, useLang } from "../i18n/locale";
+import { SITE_URL } from "../config/site";
 
-const SITE_URL = "https://abdelrahman-ragab-portfolio-ten.vercel.app";
 const DEFAULT_IMAGE = `${SITE_URL}/og_image.jpg`;
 
 const SEO = ({
@@ -10,8 +11,12 @@ const SEO = ({
   image = DEFAULT_IMAGE,
   imageAlt,
   type = "website",
+  langs = LANGS,
 }) => {
-  const url = `${SITE_URL}${path}`;
+  const lang = useLang();
+  const canonicalLang = langs.includes(lang) ? lang : langs[0];
+  const urlFor = (l) => `${SITE_URL}${localizePath(path, l)}`;
+  const url = urlFor(canonicalLang);
   const alt = imageAlt || title;
   const imageType = /\.jpe?g($|\?)/i.test(image) ? "image/jpeg" : "image/png";
 
@@ -20,6 +25,10 @@ const SEO = ({
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
+      {langs.length > 1 &&
+        langs.map((l) => <link key={l} rel="alternate" hrefLang={l} href={urlFor(l)} />)}
+      {langs.length > 1 && <link rel="alternate" hrefLang="x-default" href={urlFor("en")} />}
+      <meta property="og:locale" content={canonicalLang === "ar" ? "ar_EG" : "en_US"} />
 
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />

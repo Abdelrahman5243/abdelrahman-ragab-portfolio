@@ -35,6 +35,36 @@
       "source": "/studio/:path*",
       "destination": "/admin/:path*",
       "permanent": false
+    },
+    {
+      "source": "/experience",
+      "destination": "/en/experience",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/en/projects",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/en/contact",
+      "permanent": true
+    },
+    {
+      "source": "/all-articles",
+      "destination": "/en/all-articles",
+      "permanent": true
+    },
+    {
+      "source": "/project-details/:slug",
+      "destination": "/en/project-details/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/article/:slug",
+      "destination": "/en/article/:slug",
+      "permanent": true
     }
   ]
 }

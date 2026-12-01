@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { SunDim, CloudMoon, Languages, Menu } from "lucide-react";
 import MobileNav from "./MobileNav";
 import { useSheet } from "../../hooks/useSheet";
@@ -6,17 +5,17 @@ import PalettePicker from "./PalettePicker";
 import "./header.css";
 import { useThemeMode } from "../../hooks/useThemeMode";
 import { useTranslationMode } from "../../hooks/useTranslationMode";
-import { useTranslation } from "react-i18next";
 import { HashLink } from "react-router-hash-link";
 import { NavLink, useLocation } from "react-router-dom";
+import { stripLang, useLocalePath } from "../../i18n/locale";
 
 const Header = () => {
   const [showModal, setShowModal] = useSheet("nav");
   const { theme, toggleTheme } = useThemeMode();
   const { currentLang, toggleLanguage, t } = useTranslationMode();
-  const { i18n } = useTranslation();
   const location = useLocation();
-  const isArticlePage = /^\/article\/[^/]+$/.test(location.pathname);
+  const localePath = useLocalePath();
+  const pathname = stripLang(location.pathname);
 
   const NAV_ITEMS = [
     { label: t("navigation.about"), href: "/#about" },
@@ -30,14 +29,14 @@ const Header = () => {
   const isNavItemActive = (href) => {
     const [path, hash] = href.split("#");
 
-    if (hash) return location.pathname === path && location.hash === `#${hash}`;
+    if (hash) return pathname === path && location.hash === `#${hash}`;
     if (href === "/projects") {
-      return location.pathname === "/projects" || location.pathname.startsWith("/project-details/");
+      return pathname === "/projects" || pathname.startsWith("/project-details/");
     }
     if (href === "/all-articles") {
-      return location.pathname === "/all-articles" || location.pathname.startsWith("/article/");
+      return pathname === "/all-articles" || pathname.startsWith("/article/");
     }
-    return location.pathname === href;
+    return pathname === href;
   };
 
   const linkClassName = (href) => `
@@ -49,16 +48,6 @@ const Header = () => {
         : "text-light-title dark:text-dark-title hover:text-light-blue dark:hover:text-dark-blue"
     }
   `;
-
-  useEffect(() => {
-    if (isArticlePage && currentLang !== "en") {
-      i18n.changeLanguage("en");
-      localStorage.setItem("language", "en");
-      document.body.classList.remove("arabic");
-      document.documentElement.lang = "en";
-      document.documentElement.dir = "ltr";
-    }
-  }, [isArticlePage, currentLang, i18n]);
 
   return (
     <header className="flex justify-between items-center py-4">
@@ -85,7 +74,7 @@ const Header = () => {
             <li key={item.label}>
               {item.href.includes("#") ? (
                 <HashLink
-                  to={item.href}
+                  to={localePath(item.href)}
                   aria-label={item.label}
                   className={linkClassName(item.href)}
                   aria-current={isNavItemActive(item.href) ? "page" : undefined}
@@ -94,7 +83,7 @@ const Header = () => {
                 </HashLink>
               ) : (
                 <NavLink
-                  to={item.href}
+                  to={localePath(item.href)}
                   aria-label={item.label}
                   className={linkClassName(item.href)}
                   aria-current={isNavItemActive(item.href) ? "page" : undefined}
@@ -108,15 +97,13 @@ const Header = () => {
       </nav>
 
       <div className="flex gap-4">
-        {!isArticlePage && (
-          <button
-            onClick={toggleLanguage}
-            className="centered header_btn"
-            aria-label={`Switch to ${currentLang === "en" ? "Arabic" : "English"}`}
-          >
-            <Languages />
-          </button>
-        )}
+        <button
+          onClick={toggleLanguage}
+          className="centered header_btn"
+          aria-label={`Switch to ${currentLang === "en" ? "Arabic" : "English"}`}
+        >
+          <Languages />
+        </button>
         <PalettePicker />
         <button
           onClick={toggleTheme}

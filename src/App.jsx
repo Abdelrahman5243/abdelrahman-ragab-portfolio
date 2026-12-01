@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router";
+import { Navigate, Route, Routes, useLocation, useParams } from "react-router";
 import { Suspense, lazy } from "react";
 import "./app.css";
 import RootLayout from "./RootLayout";
@@ -7,6 +7,7 @@ import RootLayout from "./RootLayout";
 // below-the-fold sections are still lazy inside MainPage.
 import MainPage from "./pages/MainPage";
 import "./i18n";
+import { isLang, preferredLang } from "./i18n/locale";
 import {
   ArticleListSkeleton,
   ArticlePageSkeleton,
@@ -20,17 +21,29 @@ const ArticlePage = lazy(() => import("./pages/ArticlePage"));
 const ArticleSection = lazy(() => import("./components/article/ArticleSection"));
 const SectionPage = lazy(() => import("./pages/SectionPage"));
 
+const AddLang = () => {
+  const { pathname, search, hash } = useLocation();
+  const path = pathname === "/" ? "" : pathname;
+  return <Navigate to={`/${preferredLang()}${path}${search}${hash}`} replace />;
+};
+
+const LangGate = () => {
+  const { lang } = useParams();
+  return isLang(lang) ? <RootLayout /> : <AddLang />;
+};
+
 const App = () => {
   return (
     <Suspense fallback={null}>
       <Routes>
-        <Route element={<RootLayout />}>
+        <Route path="/" element={<AddLang />} />
+        <Route path="/:lang" element={<LangGate />}>
           <Route index element={<MainPage />} />
-          <Route path="/experience" element={<SectionPage section="experience" />} />
-          <Route path="/projects" element={<SectionPage section="projects" />} />
-          <Route path="/contact" element={<SectionPage section="contact" />} />
+          <Route path="experience" element={<SectionPage section="experience" />} />
+          <Route path="projects" element={<SectionPage section="projects" />} />
+          <Route path="contact" element={<SectionPage section="contact" />} />
           <Route
-            path="/project-details/:slug"
+            path="project-details/:slug"
             element={
               <Suspense fallback={<ProjectDetailsSkeleton />}>
                 <ProjectDetails />
@@ -38,7 +51,7 @@ const App = () => {
             }
           />
           <Route
-            path="/article/:slug"
+            path="article/:slug"
             element={
               <Suspense fallback={<ArticlePageSkeleton />}>
                 <ArticlePage />
@@ -46,7 +59,7 @@ const App = () => {
             }
           />
           <Route
-            path="/all-articles"
+            path="all-articles"
             element={
               <Suspense fallback={<ArticleListSkeleton rows={5} />}>
                 <ArticleSection showAll={true} />

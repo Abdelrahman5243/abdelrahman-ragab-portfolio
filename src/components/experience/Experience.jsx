@@ -1,6 +1,7 @@
 import { m } from "framer-motion";
 import { Briefcase, MapPin, Calendar, ExternalLink, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useLocalePath } from "../../i18n/locale";
 import { Link } from "react-router-dom";
 import {
   sectionHeaderVariants,
@@ -22,6 +23,7 @@ const typeLabels = {
 
 const Experience = () => {
   const { t, i18n } = useTranslation("main");
+  const localePath = useLocalePath();
   const experience = t("experience", { returnObjects: true });
 
   return (
@@ -167,7 +169,7 @@ const Experience = () => {
                         </ul>
                         {project.projectId && (
                           <Link
-                            to={`/project-details/${project.projectId}`}
+                            to={localePath(`/project-details/${project.projectId}`)}
                             className="group/btn mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-light-blue dark:text-dark-blue hover:gap-2.5 transition-all"
                           >
                             <span>{t("viewDetails")}</span>

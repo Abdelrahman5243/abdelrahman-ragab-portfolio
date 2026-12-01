@@ -11,31 +11,36 @@ export const previewOrigin =
 
 const page = (title, href) => ({ title, href });
 
-// "Used on" links shown on each document, and the page Presentation opens.
-export const locations = {
-  hero: defineLocations({ locations: [page("Home", "/")] }),
-  project: defineLocations({
-    select: { title: "title", slug: "slug" },
+const forLanguage = (pages) =>
+  defineLocations({
+    select: { title: "title", slug: "slug", language: "language" },
     resolve: (doc) => ({
-      locations: [
-        page(doc?.title || "Project", `/project-details/${doc?.slug}`),
-        page("Projects", "/projects"),
-        page("Home", "/"),
-      ],
+      locations: pages(doc || {}, `/${doc?.language || "en"}`),
     }),
+  });
+
+export const locations = {
+  hero: forLanguage((doc, base) => [page("Home", base)]),
+  project: forLanguage((doc, base) => [
+    page(doc.title || "Project", `${base}/project-details/${doc.slug}`),
+    page("Projects", `${base}/projects`),
+    page("Home", base),
+  ]),
+  experience: forLanguage((doc, base) => [
+    page("Experience", `${base}/experience`),
+    page("Home", base),
+  ]),
+  education: forLanguage((doc, base) => [page("Home", base)]),
+  tool: forLanguage((doc, base) => [page("Home", base)]),
+  skillCategory: defineLocations({
+    locations: [page("Home (English)", "/en#skills"), page("الرئيسية (عربي)", "/ar#skills")],
   }),
-  experience: defineLocations({
-    locations: [page("Experience", "/experience"), page("Home", "/")],
-  }),
-  education: defineLocations({ locations: [page("Home", "/")] }),
-  tool: defineLocations({ locations: [page("Home", "/")] }),
-  skillCategory: defineLocations({ locations: [page("Home", "/#skills")] }),
   article: defineLocations({
-    select: { title: "title", slug: "slug.current" },
+    select: { title: "title", slug: "slug.current", language: "language" },
     resolve: (doc) => ({
       locations: [
-        page(doc?.title || "Article", `/article/${doc?.slug}`),
-        page("Articles", "/all-articles"),
+        page(doc?.title || "Article", `/${doc?.language || "en"}/article/${doc?.slug}`),
+        page("Articles", `/${doc?.language || "en"}/all-articles`),
       ],
     }),
   }),

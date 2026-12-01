@@ -15,6 +15,7 @@ import ThumbnailGallery from "../components/lightbox/ThumbnailGallery";
 import RelatedProjects from "../components/projects/RelatedProjects";
 import ProjectShowcase from "../components/projects/ProjectShowcase";
 import SEO from "../components/SEO";
+import { useLocalePath } from "../i18n/locale";
 
 const parseDetails = (text = "") =>
   text
@@ -30,6 +31,7 @@ const linkClass =
   "font-semibold text-light-blue dark:text-dark-blue underline underline-offset-4 decoration-1 hover:decoration-2";
 
 const RichText = ({ text }) => {
+  const localePath = useLocalePath();
   const out = [];
   let last = 0;
   for (const m of text.matchAll(TOKEN)) {
@@ -43,7 +45,7 @@ const RichText = ({ text }) => {
       );
     } else if (href.startsWith("/")) {
       out.push(
-        <Link key={m.index} to={href} className={linkClass}>
+        <Link key={m.index} to={localePath(href)} className={linkClass}>
           {label}
         </Link>
       );
@@ -69,6 +71,7 @@ const RichText = ({ text }) => {
 const ProjectDetails = () => {
   const { slug } = useParams();
   const { i18n, t } = useTranslation(["main", PROJECTS_NS]);
+  const localePath = useLocalePath();
   const projectsData = t("projects", { ns: PROJECTS_NS, returnObjects: true });
   const projectData = projectsData.find((project) => project.slug === slug);
 
@@ -95,7 +98,7 @@ const ProjectDetails = () => {
         transition={{ delay: 0.2 }}
       >
         <Link
-          to="/"
+          to={localePath("/")}
           className="header_btn centered mb-8 w-28 px-3 py-2 sm:px-4 sm:py-3 gap-2 sm:gap-4 text-sm sm:text-base md:text-lg"
         >
           <ArrowLeft size={18} className={`${i18n.language === "ar" ? "rotate-180" : ""}`} />

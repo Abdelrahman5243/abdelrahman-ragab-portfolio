@@ -60,7 +60,7 @@
 
     <!-- Open Graph constants -->
     <meta property="og:site_name" content="Abdelrahman Ragab's Portfolio" />
-    <meta property="og:locale" content="en_US" />
+    <meta data-rh="true" property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ar_EG" />
 
     <!-- Static share defaults for crawlers that don't run JS (Facebook,
@@ -137,10 +137,18 @@
           var validPalettes = { slate: true, obsidian: true, carbon: true };
           if (!validPalettes[palette]) palette = "slate";
           document.documentElement.setAttribute("data-palette", palette);
-          var lang = localStorage.getItem("language") === "ar" ? "ar" : "en";
+          var seg = location.pathname.split("/")[1];
+          var lang =
+            seg === "ar" || seg === "en"
+              ? seg
+              : localStorage.getItem("language") === "ar"
+                ? "ar"
+                : "en";
           document.documentElement.lang = lang;
           document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-        } catch (e) {}
+        } catch (e) {
+          console.log(e);
+        }
       })();
     </script>
     <div id="root"></div>
