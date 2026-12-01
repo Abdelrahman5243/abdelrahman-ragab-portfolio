@@ -282,11 +282,15 @@ section,
   overflow-x: auto;
   font-size: 0.9375rem;
   line-height: 1.7;
+  direction: ltr;
+  text-align: left;
 }
 
 .prose code {
   font-family: "JetBrains Mono", monospace;
   background: transparent;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {

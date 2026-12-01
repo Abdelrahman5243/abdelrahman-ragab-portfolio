@@ -4,16 +4,19 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { fetchAllArticles } from "../../services/articleService";
 import { usePreviewVersion } from "../../cms/previewStore";
+import { useLang, useLocalePath } from "../../i18n/locale";
 
 const NextPrevArticles = ({ currentSlug }) => {
   const { t } = useTranslation();
   const [prev, setPrev] = useState(null);
   const [next, setNext] = useState(null);
   const previewVersion = usePreviewVersion();
+  const lang = useLang();
+  const localePath = useLocalePath();
 
   useEffect(() => {
     let active = true;
-    fetchAllArticles()
+    fetchAllArticles(lang)
       .then((articles) => {
         if (!active || !Array.isArray(articles)) return;
         const index = articles.findIndex((article) => article.slug === currentSlug);
@@ -25,7 +28,7 @@ const NextPrevArticles = ({ currentSlug }) => {
     return () => {
       active = false;
     };
-  }, [currentSlug, previewVersion]);
+  }, [currentSlug, previewVersion, lang]);
 
   if (!prev && !next) return null;
 
@@ -36,7 +39,7 @@ const NextPrevArticles = ({ currentSlug }) => {
     >
       {prev ? (
         <Link
-          to={`/article/${prev.slug}`}
+          to={localePath(`/article/${prev.slug}`)}
           className="group flex flex-col gap-2 p-5 rounded-2xl border border-light-border dark:border-dark-border bg-light-secondary/90 dark:bg-dark-secondary/90 hover:border-light-blue/60 dark:hover:border-dark-blue/60 transition-colors duration-300"
         >
           <span className="flex items-center gap-1.5 text-sm font-medium text-light-subtitle dark:text-dark-subtitle">
@@ -56,7 +59,7 @@ const NextPrevArticles = ({ currentSlug }) => {
 
       {next && (
         <Link
-          to={`/article/${next.slug}`}
+          to={localePath(`/article/${next.slug}`)}
           className="group flex flex-col gap-2 p-5 rounded-2xl border border-light-border dark:border-dark-border bg-light-secondary/90 dark:bg-dark-secondary/90 hover:border-light-blue/60 dark:hover:border-dark-blue/60 transition-colors duration-300 sm:text-right sm:items-end"
         >
           <span className="flex items-center gap-1.5 text-sm font-medium text-light-subtitle dark:text-dark-subtitle">

@@ -9,8 +9,9 @@ export const CONTENT_QUERY = `{
   "education": *[_type == "education"] | order(order asc),
   "tools": *[_type == "tool"] | order(order asc),
   "skills": *[_type == "skillCategory"] | order(order asc),
-  "articles": *[_type == "article"] | order(number asc){
-    number, title, "slug": slug.current, shortDescription, tags, cover, markdown
+  "articles": *[_type == "article" && defined(slug.current) && defined(markdown)] | order(number asc){
+    number, title, "slug": slug.current, "language": coalesce(language, "en"),
+    shortDescription, tags, cover, markdown
   }
 }`;
 
@@ -38,7 +39,6 @@ export const localeContent = (content, lang) => ({
   tools: byLang(content.tools, lang),
 });
 
-/** Article as listed in public/articles/index.json (legacy field names). */
 export const articleMeta = (a) => ({
   _id: a.number,
   slug: a.slug,
@@ -46,4 +46,16 @@ export const articleMeta = (a) => ({
   "short-description": a.shortDescription,
   tags: a.tags || [],
   cover: a.cover,
+  language: a.language,
 });
+
+export const articlesForLang = (articles = [], lang) => {
+  const bySlug = new Map();
+  for (const article of articles) {
+    const current = bySlug.get(article.slug);
+    if (article.language === lang || (!current && article.language === "en")) {
+      bySlug.set(article.slug, article);
+    }
+  }
+  return [...bySlug.values()].sort((a, b) => a.number - b.number);
+};

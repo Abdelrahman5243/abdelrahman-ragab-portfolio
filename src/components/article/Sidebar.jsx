@@ -1,7 +1,9 @@
 import { List, Circle } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import "./sidebar.css";
 
 export default function Sidebar({ headings = [], activeId, smoothScrollTo }) {
+  const { t } = useTranslation();
   const getLevelClasses = (level) => {
     const classes = {
       1: {
@@ -64,7 +66,7 @@ export default function Sidebar({ headings = [], activeId, smoothScrollTo }) {
         <div className="sidebar-header">
           <h3 className="sidebar-title">
             <List className="sidebar-icon" />
-            Table of Contents
+            {t("toc.title")}
           </h3>
         </div>
 
@@ -135,10 +137,12 @@ export default function Sidebar({ headings = [], activeId, smoothScrollTo }) {
 
         <div className="sidebar-footer">
           <div className="sidebar-footer-content">
-            <span className="sidebar-footer-text">{headings.length} sections</span>
+            <span className="sidebar-footer-text">
+              {t("toc.sections", { count: headings.length })}
+            </span>
             <div className="sidebar-footer-indicator">
               <div className="sidebar-footer-dot" />
-              <span>Reading</span>
+              <span>{t("toc.reading")}</span>
             </div>
           </div>
         </div>

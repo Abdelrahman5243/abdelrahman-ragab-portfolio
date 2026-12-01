@@ -1,7 +1,6 @@
 // Groups every localized type by language, so editors see "Projects → English"
 // instead of one mixed list.
-// Types without an `order` field (hero has one document per language).
-const UNORDERED = ["hero"];
+const ORDER_FIELD = { hero: null, article: "number" };
 
 const LOCALIZED = [
   ["hero", "Hero"],
@@ -9,6 +8,7 @@ const LOCALIZED = [
   ["experience", "Experience"],
   ["education", "Education"],
   ["tool", "Tools"],
+  ["article", "Articles"],
 ];
 
 export const LOCALIZED_TYPES = LOCALIZED.map(([type]) => type);
@@ -39,10 +39,8 @@ export const structure = (S) =>
                         .filter("_type == $type && language == $lang")
                         .params({ type, lang })
                         .initialValueTemplates([S.initialValueTemplateItem(`${type}-${lang}`)]);
-                      // hero has no `order` field; ordering by it throws.
-                      return UNORDERED.includes(type)
-                        ? list
-                        : list.defaultOrdering([{ field: "order", direction: "asc" }]);
+                      const field = type in ORDER_FIELD ? ORDER_FIELD[type] : "order";
+                      return field ? list.defaultOrdering([{ field, direction: "asc" }]) : list;
                     })
                 )
               )
@@ -56,5 +54,4 @@ export const structure = (S) =>
             .title("Skills")
             .defaultOrdering([{ field: "order", direction: "asc" }])
         ),
-      S.documentTypeListItem("article").title("Articles"),
     ]);

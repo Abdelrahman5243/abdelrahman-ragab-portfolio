@@ -31,3 +31,4 @@ studio/.sanity
 # Generated from Sanity by `npm run content:pull` (runs before dev/build)
 src/content/
 public/articles/
+public/sitemap.xml

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, BookOpenText } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
+import { useLang, useLocalePath } from "../../i18n/locale";
 import ArticleCard from "./ArticleCard";
 import { ArticleListSkeleton } from "../skeleton/Skeleton";
 import SEO from "../SEO";
@@ -17,17 +18,19 @@ const ArticleSection = ({ showAll }) => {
   const [loading, setLoading] = useState(true);
   const { t } = useTranslationMode();
   const navigate = useNavigate();
+  const lang = useLang();
+  const localePath = useLocalePath();
   // Bumps only inside Sanity Visual Editing, re-reading the live drafts.
   const previewVersion = usePreviewVersion();
 
   useEffect(() => {
     const loadArticles = async () => {
       try {
-        const articlesData = await fetchAllArticles();
+        const articlesData = await fetchAllArticles(lang);
 
         if (!articlesData || articlesData.length === 0) {
           if (showAll) {
-            navigate("/", { replace: true });
+            navigate(`/${lang}`, { replace: true });
             return;
           }
           setArticles([]);
@@ -38,14 +41,14 @@ const ArticleSection = ({ showAll }) => {
         setArticles(showAll ? articlesData : articlesData.slice(0, HOME_COUNT));
       } catch (error) {
         console.error("Error fetching articles:", error);
-        if (showAll) navigate("/", { replace: true });
+        if (showAll) navigate(`/${lang}`, { replace: true });
       } finally {
         setLoading(false);
       }
     };
 
     loadArticles();
-  }, [showAll, navigate, previewVersion]);
+  }, [showAll, navigate, previewVersion, lang]);
 
   const seo = showAll && (
     <SEO
@@ -80,7 +83,7 @@ const ArticleSection = ({ showAll }) => {
 
         {!showAll && total > articles.length && (
           <Link
-            to="/all-articles"
+            to={localePath("/all-articles")}
             className="group inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium
                        border border-light-border dark:border-dark-border bg-light-secondary dark:bg-dark-secondary
                        text-light-title dark:text-dark-title hover:border-light-blue dark:hover:border-dark-blue

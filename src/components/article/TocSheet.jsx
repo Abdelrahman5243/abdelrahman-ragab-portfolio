@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Drawer } from "vaul";
 import { List } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useSheet } from "../../hooks/useSheet";
 
 // Half height first, full height when dragged (or scrolled) up.
@@ -61,6 +62,7 @@ function useScrollIndicator(ref, active) {
 
 // Mobile table of contents as a bottom sheet with snap points.
 export default function TocSheet({ headings, activeId, smoothScrollTo }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useSheet("article-toc");
   const [snap, setSnap] = useState(SNAP_POINTS[0]);
   const navRef = useRef(null);
@@ -82,7 +84,7 @@ export default function TocSheet({ headings, activeId, smoothScrollTo }) {
     >
       <Drawer.Trigger className="lg:hidden fixed bottom-6 start-6 z-40 flex items-center gap-2 rounded-full py-2.5 px-4 text-sm font-medium shadow-lg bg-light-title dark:bg-dark-title text-light-primary dark:text-dark-primary">
         <List size={18} aria-hidden="true" />
-        Contents
+        {t("toc.contents")}
       </Drawer.Trigger>
 
       <Drawer.Portal>
@@ -95,15 +97,13 @@ export default function TocSheet({ headings, activeId, smoothScrollTo }) {
           <Drawer.Handle className="mt-3 mb-2 !w-10 !h-1.5 !bg-light-border dark:!bg-dark-border" />
           <div className="flex items-baseline justify-between px-6 pt-2 pb-3">
             <Drawer.Title className="text-base font-semibold text-light-title dark:text-dark-title">
-              Contents
+              {t("toc.contents")}
             </Drawer.Title>
             <span className="text-sm text-light-subtitle dark:text-dark-subtitle">
-              {headings.length} sections
+              {t("toc.sections", { count: headings.length })}
             </span>
           </div>
-          <Drawer.Description className="sr-only">
-            Jump to a section of the article
-          </Drawer.Description>
+          <Drawer.Description className="sr-only">{t("toc.jump")}</Drawer.Description>
 
           {/* Scrolling is locked at half height, so the first drag up grows the sheet.
               Vaul only reacts to touch/pointer drags, so the mouse wheel and trackpad
@@ -112,7 +112,7 @@ export default function TocSheet({ headings, activeId, smoothScrollTo }) {
           <div className="relative flex-1 min-h-0">
             <nav
               ref={navRef}
-              aria-label="Article sections"
+              aria-label={t("toc.label")}
               onWheel={(e) => {
                 if (snap !== 1 && e.deltaY > 0) setSnap(1);
                 else if (snap === 1 && e.deltaY < 0 && e.currentTarget.scrollTop <= 0) {

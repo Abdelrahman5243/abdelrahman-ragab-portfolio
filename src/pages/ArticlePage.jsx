@@ -12,6 +12,7 @@ import SEO from "../components/SEO";
 import "highlight.js/styles/github-dark.css";
 import { fetchArticleBySlug } from "../services/articleService";
 import { usePreviewVersion } from "../cms/previewStore";
+import { useLang } from "../i18n/locale";
 import { ArticlePageSkeleton } from "../components/skeleton/Skeleton";
 import { cardAt, cardSrcSet, isCard, ogCard } from "../utils/cardImage";
 
@@ -28,6 +29,7 @@ export default function ArticlePage() {
   const navigate = useNavigate();
   const { slug } = useParams();
   const previewVersion = usePreviewVersion();
+  const lang = useLang();
   const loadedSlug = useRef(null);
 
   const { activeId, smoothScrollTo } = useActiveHeading();
@@ -37,26 +39,26 @@ export default function ArticlePage() {
       try {
         // Skeleton only when opening another article — not when a live draft
         // update (Sanity Visual Editing) re-reads the same one.
-        if (loadedSlug.current !== slug) setLoading(true);
-        const articleData = await fetchArticleBySlug(slug);
+        if (loadedSlug.current !== `${lang}/${slug}`) setLoading(true);
+        const articleData = await fetchArticleBySlug(slug, lang);
         if (!articleData) {
-          navigate("/", { replace: true });
+          navigate(`/${lang}`, { replace: true });
           return;
         }
         if (articleData.slug !== slug) {
-          navigate(`/article/${articleData.slug}`, { replace: true });
+          navigate(`/${lang}/article/${articleData.slug}`, { replace: true });
         }
         setArticle(articleData);
-        loadedSlug.current = slug;
+        loadedSlug.current = `${lang}/${slug}`;
       } catch (err) {
         console.error("Error fetching article:", err);
-        navigate("/", { replace: true });
+        navigate(`/${lang}`, { replace: true });
       } finally {
         setLoading(false);
       }
     };
     if (slug) loadArticle();
-  }, [slug, navigate, previewVersion]);
+  }, [slug, lang, navigate, previewVersion]);
 
   useEffect(() => {
     if (!article?.markdown) return;
@@ -82,7 +84,15 @@ export default function ArticlePage() {
 
   if (loading) return <ArticlePageSkeleton />;
 
-  const { title, markdown, tags, cover, "short-description": shortDescription } = article || {};
+  const {
+    title,
+    markdown,
+    tags,
+    cover,
+    "short-description": shortDescription,
+    language: articleLang = lang,
+  } = article || {};
+  const isFallback = articleLang !== lang;
 
   return (
     <>
@@ -90,6 +100,7 @@ export default function ArticlePage() {
         title={`${title} — Abdelrahman Ragab's Portfolio`}
         description={shortDescription}
         path={`/article/${slug}`}
+        langs={[articleLang]}
         image={cover ? ogCard(cover) : undefined}
         type="article"
         imageAlt={title}
@@ -102,7 +113,20 @@ export default function ArticlePage() {
           </div>
         </aside>
 
-        <section className="prose break-words dark:prose-invert">
+        <section
+          className="prose break-words dark:prose-invert"
+          lang={articleLang}
+          dir={articleLang === "ar" ? "rtl" : "ltr"}
+        >
+          {isFallback && (
+            <p
+              className="not-prose mb-6 rounded-xl border border-light-border dark:border-dark-border px-4 py-3 text-sm text-light-subtitle dark:text-dark-subtitle"
+              dir="rtl"
+              lang="ar"
+            >
+              هذا المقال متاح بالإنجليزية فقط حاليًا.
+            </p>
+          )}
           {cover && (
             <div
               className="shimmer w-full overflow-hidden rounded-xl mb-8 not-prose

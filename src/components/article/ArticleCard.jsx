@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+import { useLocalePath } from "../../i18n/locale";
 import FadeImage from "../skeleton/FadeImage";
 import { cardAt, cardSrcSet, isCard } from "../../utils/cardImage";
 
@@ -10,12 +11,13 @@ const THUMB_WIDTHS = [480, 720, 960];
 
 // One full-width row, styled to match the Tools rows.
 const ArticleCard = ({ article, index, readLabel }) => {
+  const localePath = useLocalePath();
   const cover = article.cover;
   const number = String(index + 1).padStart(2, "0");
 
   return (
     <Link
-      to={`/article/${article.slug}`}
+      to={localePath(`/article/${article.slug}`)}
       className="group relative grid grid-cols-[auto_minmax(0,1fr)] sm:grid-cols-[auto_minmax(0,1fr)_auto] gap-x-4 sm:gap-x-6 gap-y-4 items-center p-5 sm:p-6
                  transition-colors duration-300 hover:bg-light-primary dark:hover:bg-dark-primary
                  focus-visible:outline-none focus-visible:bg-light-primary dark:focus-visible:bg-dark-primary"

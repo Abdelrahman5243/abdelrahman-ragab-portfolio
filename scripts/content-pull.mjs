@@ -4,13 +4,19 @@
 //   src/content/{en,ar}/main.json          hero, experience, education, tools
 //   src/content/{en,ar}/projectsList.json  projects (lazy i18n namespace)
 //   src/content/skills.json                skills
-//   public/articles/index.json + <slug>.md articles
 //
 // UI labels stay in src/locales and are merged with main.json by src/i18n.js.
 // Visitors never contact Sanity: content is bundled at build time.
 import { access, mkdir, rm, writeFile } from "node:fs/promises";
 import { LANGS, queryUrl } from "./sanity-env.mjs";
-import { CONTENT_QUERY, articleMeta, clean, localeContent } from "../src/cms/content.js";
+import { SITEMAP_QUERY, buildSitemap } from "./sitemap.mjs";
+import {
+  CONTENT_QUERY,
+  articleMeta,
+  articlesForLang,
+  clean,
+  localeContent,
+} from "../src/cms/content.js";
 
 const root = new URL("../", import.meta.url);
 const contentDir = new URL("src/content/", root);
@@ -27,11 +33,15 @@ const exists = (url) =>
     () => false
   );
 
-let content;
-try {
-  const res = await fetch(queryUrl(CONTENT_QUERY));
+const query = async (groq) => {
+  const res = await fetch(queryUrl(groq));
   if (!res.ok) throw new Error(`Sanity query failed (${res.status}): ${await res.text()}`);
-  content = (await res.json()).result;
+  return (await res.json()).result;
+};
+
+let content, sitemapData;
+try {
+  [content, sitemapData] = await Promise.all([query(CONTENT_QUERY), query(SITEMAP_QUERY)]);
 } catch (error) {
   // Offline dev: keep working with the last pulled content if there is one.
   if (await exists(new URL("en/main.json", contentDir))) {
@@ -59,10 +69,15 @@ for (const lang of LANGS) {
 await writeJson(new URL("skills.json", contentDir), clean(content.skills));
 
 await rm(articlesDir, { recursive: true, force: true });
-await writeJson(new URL("index.json", articlesDir), content.articles.map(articleMeta));
-for (const article of content.articles) {
-  await writeFile(new URL(`${article.slug}.md`, articlesDir), article.markdown);
+for (const lang of LANGS) {
+  const articles = articlesForLang(content.articles, lang);
+  await writeJson(new URL(`${lang}/index.json`, articlesDir), articles.map(articleMeta));
+  for (const article of articles) {
+    await writeFile(new URL(`${lang}/${article.slug}.md`, articlesDir), article.markdown);
+  }
 }
+
+await writeFile(new URL("public/sitemap.xml", root), buildSitemap(sitemapData));
 
 console.log(
   `content:pull — ${content.projects.length} projects, ${content.experience.length} experience, ` +
