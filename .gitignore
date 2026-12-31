@@ -32,3 +32,7 @@ studio/.sanity
 src/content/
 public/articles/
 public/sitemap.xml
+
+# Projects previewed locally before they are published in Sanity
+scripts/local-projects.json
+public/local-shots/
