@@ -7,7 +7,8 @@
     "dev": "SANITY_STUDIO_BASEPATH=/admin sanity dev",
     "build": "SANITY_STUDIO_BASEPATH=/admin sanity build",
     "deploy": "sanity deploy",
-    "apply-local": "sanity exec scripts/apply-local.js --with-user-token --"
+    "apply-local": "sanity exec scripts/apply-local.js --with-user-token --",
+    "publish-drafts": "sanity exec scripts/publish-drafts.js --with-user-token --"
   },
   "dependencies": {
     "react": "^19.3.1",
