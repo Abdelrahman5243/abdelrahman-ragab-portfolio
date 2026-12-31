@@ -25,3 +25,20 @@
   display: flex;
   justify-content: center;
 }
+
+/* Dots sit under the image, not on it */
+.project-image-slider {
+  padding-bottom: 24px;
+}
+.project-image-slider .swiper-pagination {
+  bottom: 2px !important;
+}
+.project-image-slider .swiper-pagination-bullet {
+  transition:
+    width 200ms ease,
+    background-color 200ms ease;
+}
+.project-image-slider .swiper-pagination-bullet-active {
+  width: 18px;
+  border-radius: 4px;
+}

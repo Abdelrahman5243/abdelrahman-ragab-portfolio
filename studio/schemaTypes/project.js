@@ -24,6 +24,15 @@ export default defineType({
     }),
     defineField({ name: "description", type: "text", rows: 3, group: "main" }),
     defineField({ name: "featured", type: "boolean", group: "main" }),
+    defineField({
+      name: "progress",
+      title: "Progress (%)",
+      type: "number",
+      group: "main",
+      description:
+        'Only for unfinished projects: shows an "In progress" badge. Leave empty when done.',
+      validation: (r) => r.integer().min(1).max(99),
+    }),
     defineField({ name: "company", type: "string", group: "main" }),
     defineField({ name: "badge", type: "string", group: "main" }),
     defineField({ name: "categories", type: "string", group: "main" }),

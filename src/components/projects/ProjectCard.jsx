@@ -1,160 +1,102 @@
-import { Github, ExternalLink, ArrowLeft } from "lucide-react";
+import { Github, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLocalePath } from "../../i18n/locale";
-import { useTranslation } from "react-i18next";
 import FadeImage from "../skeleton/FadeImage";
+import ProgressBadge from "./ProgressBadge";
 import { cloudinaryAt, cloudinarySrcSet } from "../../utils/cloudinary";
 import { external_link_click } from "../../analytics";
 
+const hasLink = (url) => Boolean(url) && url !== "#";
+
+const IconLink = ({ href, label, icon: Icon, project }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={label}
+    onClick={() =>
+      external_link_click({
+        url: href,
+        label: `${project.title} ${label}`,
+        location: "project_card",
+      })
+    }
+    className="relative z-10 grid place-items-center w-8 h-8 rounded-lg text-light-subtitle dark:text-dark-subtitle transition-colors hover:bg-light-primary dark:hover:bg-dark-primary hover:text-light-title dark:hover:text-dark-title"
+  >
+    <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
+  </a>
+);
+
+// The whole card opens the project through the title's stretched link, so the
+// live/repo icons can stay real links without nesting <a> in <a>.
 const ProjectCard = ({ project, slug }) => {
-  const { i18n } = useTranslation("main");
-  const language = i18n.language;
   const localePath = useLocalePath();
+  const meta = project.company || project.badge;
+  const tech = Array.isArray(project.technologies) ? project.technologies : [];
 
   return (
-    <Link
-      to={localePath(`/project-details/${slug}`)}
-      aria-labelledby={`project-${slug}-title`}
-      aria-describedby={`project-${slug}-description`}
-      className="
-        group flex flex-col h-full w-full overflow-hidden rounded-2xl
-        border border-light-border dark:border-dark-border
-        bg-light-secondary/90 dark:bg-dark-secondary/90
-        transition-colors duration-300
-        hover:border-light-blue/60 dark:hover:border-dark-blue/60
-      "
-    >
-      <div className="w-full h-40 sm:h-48 md:h-56 lg:h-64 overflow-hidden relative">
+    <article className="group relative flex flex-col h-full rounded-2xl p-2 border border-light-border dark:border-dark-border bg-light-secondary dark:bg-dark-secondary transition-colors duration-200 hover:border-light-subtitle/30 dark:hover:border-dark-subtitle/30 has-[:focus-visible]:border-light-blue dark:has-[:focus-visible]:border-dark-blue">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-light-primary dark:bg-dark-primary">
         <FadeImage
           src={cloudinaryAt(project.image_url, 800)}
           srcSet={cloudinarySrcSet(project.image_url, [480, 800, 1200])}
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          alt={project.title}
+          alt=""
           width={1280}
-          height={720}
+          height={800}
           loading="lazy"
-          className="object-cover w-full h-full transition-[transform,opacity] duration-500 ease-in-out group-hover:scale-105"
+          className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
           placeholderClassName="rounded-none"
         />
-
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/25 to-transparent pointer-events-none" />
-
-        {(project.company || project.badge) && (
-          <div className="absolute top-3 left-3 z-20 flex flex-col items-start gap-1.5">
-            {project.company && (
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white text-xs font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />@ {project.company}
-              </div>
-            )}
-
-            {project.badge && (
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white text-xs font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                {project.badge}
-              </div>
-            )}
-          </div>
-        )}
       </div>
 
-      <div className="flex flex-col flex-1 p-5">
-        <h3
-          id={`project-${slug}-title`}
-          className="text-lg sm:text-xl md:text-2xl font-semibold capitalize text-light-title dark:text-dark-title transition-colors group-hover:text-light-blue dark:group-hover:text-dark-blue"
-        >
-          {project.title}
+      <div className="flex flex-col flex-1 px-3 pt-4 pb-2">
+        {(meta || project.progress) && (
+          <div className="flex items-center justify-between gap-3 text-xs text-light-subtitle dark:text-dark-subtitle">
+            <span className="truncate">{meta}</span>
+            <ProgressBadge progress={project.progress} />
+          </div>
+        )}
+
+        <h3 className="mt-2 text-lg sm:text-xl font-semibold leading-snug text-light-title dark:text-dark-title">
+          <Link
+            to={localePath(`/project-details/${slug}`)}
+            className="outline-none after:absolute after:inset-0 after:rounded-2xl transition-colors group-hover:text-light-blue dark:group-hover:text-dark-blue"
+          >
+            {project.title}
+          </Link>
         </h3>
 
-        <p
-          id={`project-${slug}-description`}
-          className="mt-2 text-sm sm:text-base leading-relaxed text-light-subtitle dark:text-dark-subtitle line-clamp-2"
-        >
+        <p className="mt-1.5 text-sm leading-relaxed text-light-subtitle dark:text-dark-subtitle line-clamp-2">
           {project.description}
         </p>
 
-        {Array.isArray(project.technologies) && project.technologies.length > 0 && (
-          <div className="flex flex-nowrap gap-1.5 mt-4 overflow-hidden">
-            {project.technologies.slice(0, 3).map((tech) => (
-              <span
-                key={tech}
-                className="flex-shrink-0 px-2.5 py-1 rounded-md text-xs font-medium border border-light-border dark:border-dark-border bg-light-primary/60 dark:bg-dark-primary/60 text-light-subtitle dark:text-dark-subtitle"
-              >
-                {tech}
-              </span>
-            ))}
-            {project.technologies.length > 3 && (
-              <span className="flex-shrink-0 px-2.5 py-1 rounded-md text-xs font-medium text-light-subtitle dark:text-dark-subtitle">
-                +{project.technologies.length - 3}
-              </span>
-            )}
-          </div>
-        )}
-
         <div className="flex-1" />
 
-        <div className="flex items-center justify-between gap-4 mt-5 pt-4">
-          <div className="flex gap-2 items-center">
-            {project.live && project.live !== "#" && (
-              <a
+        <div className="flex items-center justify-between gap-3 mt-4 pt-3 border-t border-light-border dark:border-dark-border">
+          <p
+            dir="ltr"
+            className="min-w-0 truncate text-xs text-light-subtitle dark:text-dark-subtitle rtl:text-right"
+          >
+            {tech.slice(0, 3).join(", ")}
+            {tech.length > 3 && <span className="tabular-nums"> +{tech.length - 3}</span>}
+          </p>
+          <div className="flex shrink-0 -me-1.5">
+            {hasLink(project.live) && (
+              <IconLink
                 href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  window.open(e.currentTarget.href, "_blank", "noopener,noreferrer");
-                  // Example: external link click tracking (project live demo).
-                  external_link_click({
-                    url: project.live,
-                    label: `${project.title} live demo`,
-                    location: "project_card",
-                  });
-                }}
-                className="flex items-center justify-center w-9 h-9 rounded-full border border-light-border/80 dark:border-dark-border bg-light-primary/60 dark:bg-dark-primary/60 hover:border-light-blue/50 dark:hover:border-dark-blue/50 hover:text-light-blue dark:hover:text-dark-blue transition-all duration-200"
-                aria-label={`View the project at ${project.title}`}
-              >
-                <ExternalLink size={16} />
-              </a>
+                label="Live site"
+                icon={ExternalLink}
+                project={project}
+              />
             )}
-
-            {project.repo && project.repo !== "#" && (
-              <a
-                href={project.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  window.open(e.currentTarget.href, "_blank", "noopener,noreferrer");
-                  // Example: external link click tracking (project repo).
-                  external_link_click({
-                    url: project.repo,
-                    label: `${project.title} repo`,
-                    location: "project_card",
-                  });
-                }}
-                className="flex items-center justify-center w-9 h-9 rounded-full border border-light-border/80 dark:border-dark-border bg-light-primary/60 dark:bg-dark-primary/60 hover:border-light-blue/50 dark:hover:border-dark-blue/50 hover:text-light-blue dark:hover:text-dark-blue transition-all duration-200"
-                aria-label={`View the project ${project.title} code on GitHub`}
-              >
-                <Github size={16} />
-              </a>
+            {hasLink(project.repo) && (
+              <IconLink href={project.repo} label="Source code" icon={Github} project={project} />
             )}
           </div>
-
-          <span className="flex items-center gap-1.5 text-sm font-medium text-light-blue dark:text-dark-blue">
-            <span>View details</span>
-            <ArrowLeft
-              size={15}
-              className={`transition-transform duration-300 ${
-                language === "ar"
-                  ? "group-hover:-translate-x-1"
-                  : "rotate-180 group-hover:translate-x-1"
-              }`}
-            />
-          </span>
         </div>
       </div>
-    </Link>
+    </article>
   );
 };
 

@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 import { PROJECTS_NS } from "../i18n";
 import { m } from "framer-motion";
 import Slider from "../components/slider/Slider";
-import ThumbnailGallery from "../components/lightbox/ThumbnailGallery";
+import ProgressBadge from "../components/projects/ProgressBadge";
 import RelatedProjects from "../components/projects/RelatedProjects";
 import ProjectShowcase from "../components/projects/ProjectShowcase";
 import SEO from "../components/SEO";
@@ -106,35 +106,11 @@ const ProjectDetails = () => {
         </Link>
       </m.div>
 
-      {/* Slider */}
+      {/* Title, stack and links first, so the facts show before the images */}
       <m.div
-        initial={{ opacity: 0, y: 50, scale: 0.95 }}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{
-          duration: 0.7,
-          delay: 0.3,
-          ease: "easeOut",
-        }}
-      >
-        <Slider
-          key={`${slug}-${projectData.screens_url?.join("|") || "no-images"}`}
-          project={projectData}
-          language={i18n.language}
-        />
-      </m.div>
-
-      {/* Thumbnail Gallery */}
-      {projectData.screens_url && projectData.screens_url.length > 0 && (
-        <ThumbnailGallery images={projectData.screens_url} />
-      )}
-
-      {/* Project Title & Details */}
-      <m.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
       >
         <div className="flex gap-3 sm:gap-4 items-center my-6 sm:my-8 mt-6 flex-wrap">
           <MoreVertical
@@ -155,9 +131,40 @@ const ProjectDetails = () => {
               {projectData.badge}
             </div>
           )}
+          <ProgressBadge
+            progress={projectData.progress}
+            className="px-2.5 py-1 rounded-full text-xs font-medium bg-light-secondary/80 dark:bg-dark-secondary/80 border border-light-border/80 dark:border-dark-border text-light-subtitle dark:text-dark-subtitle"
+          />
+          {/* Links sit next to the title: the first thing people look for */}
+          <div className="flex flex-wrap gap-2">
+            {projectData.live && projectData.live !== "#" && (
+              <a
+                href={projectData.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-light-blue dark:bg-dark-blue text-white dark:text-dark-primary hover:opacity-90 transition-opacity"
+              >
+                <ExternalLink size={16} aria-hidden="true" />
+                {projectData.progress > 0 && projectData.progress < 100
+                  ? t("livePreview")
+                  : t("liveSite")}
+              </a>
+            )}
+            {projectData.repo && projectData.repo !== "#" && (
+              <a
+                href={projectData.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium border border-light-border dark:border-dark-border text-light-title dark:text-dark-title hover:border-light-blue dark:hover:border-dark-blue transition-colors"
+              >
+                <GithubIcon size={16} aria-hidden="true" />
+                {t("sourceCode")}
+              </a>
+            )}
+          </div>
         </div>
-        {/* Stack and links: the two facts people look for first */}
-        <div className="mx-0 sm:mx-2 mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        {/* Stack */}
+        <div className="mx-0 sm:mx-2 mb-6">
           <ul
             aria-label={t("technologiesTitle")}
             className="flex flex-wrap gap-2 text-light-subtitle dark:text-dark-subtitle"
@@ -171,31 +178,8 @@ const ProjectDetails = () => {
               </li>
             ))}
           </ul>
-          <div className="flex flex-wrap gap-2">
-            {projectData.live && projectData.live !== "#" && (
-              <a
-                href={projectData.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-light-blue dark:bg-dark-blue text-white dark:text-dark-primary hover:opacity-90 transition-opacity"
-              >
-                <ExternalLink size={16} aria-hidden="true" />
-                Live demo
-              </a>
-            )}
-            {projectData.repo && projectData.repo !== "#" && (
-              <a
-                href={projectData.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium border border-light-border dark:border-dark-border text-light-title dark:text-dark-title hover:border-light-blue dark:hover:border-dark-blue transition-colors"
-              >
-                <GithubIcon size={16} aria-hidden="true" />
-                Code
-              </a>
-            )}
-          </div>
         </div>
+        {/* Role comes first: it is what an interviewer asks about */}
         {projectData.role && (
           <div className="mx-0 sm:mx-2 mb-6 flex items-start gap-4 rounded-2xl p-5 sm:p-6 border border-light-border dark:border-dark-border bg-light-secondary dark:bg-dark-secondary">
             <span
@@ -214,6 +198,34 @@ const ProjectDetails = () => {
             </div>
           </div>
         )}
+      </m.div>
+
+      {/* Slider */}
+      <m.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{
+          duration: 0.5,
+          delay: 0.1,
+          ease: "easeOut",
+        }}
+      >
+        <Slider
+          key={`${slug}-${projectData.screens_url?.join("|") || "no-images"}`}
+          project={projectData}
+          language={i18n.language}
+        />
+      </m.div>
+
+      {/* Role, showcase and details */}
+      <m.div
+        className="mt-8 sm:mt-10"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+      >
         <ProjectShowcase showcase={projectData.showcase} />
         {Array.isArray(projectData.detailGroups) && projectData.detailGroups.length > 0 ? (
           <div className="mx-0 sm:mx-2 rounded-2xl border border-light-border dark:border-dark-border bg-light-secondary dark:bg-dark-secondary divide-y divide-light-border dark:divide-dark-border">

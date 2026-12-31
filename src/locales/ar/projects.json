@@ -7,5 +7,17 @@
     "copy": "نسخ الأمر",
     "copied": "تم النسخ"
   },
-  "myRole": "دوري في المشروع"
+  "myRole": "دوري في المشروع",
+  "liveSite": "الموقع المباشر",
+  "livePreview": "معاينة مباشرة",
+  "sourceCode": "الكود",
+  "inProgress": "قيد التنفيذ",
+  "filter": {
+    "label": "تصفية المشاريع",
+    "all": "الكل",
+    "work": "عمل",
+    "freelance": "فريلانس",
+    "openSource": "مفتوح المصدر",
+    "personal": "شخصية"
+  }
 }

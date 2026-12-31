@@ -7,5 +7,17 @@
     "copy": "Copy command",
     "copied": "Copied"
   },
-  "myRole": "My role"
+  "myRole": "My role",
+  "liveSite": "Live site",
+  "livePreview": "Live preview",
+  "sourceCode": "Source code",
+  "inProgress": "In progress",
+  "filter": {
+    "label": "Filter projects",
+    "all": "All",
+    "work": "Work",
+    "freelance": "Freelance",
+    "openSource": "Open source",
+    "personal": "Personal"
+  }
 }
