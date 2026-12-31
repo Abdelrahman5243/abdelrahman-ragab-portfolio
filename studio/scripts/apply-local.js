@@ -13,6 +13,7 @@
 // running this again does not duplicate them.
 import { readFile } from "node:fs/promises";
 import { basename } from "node:path";
+import { parseEnv } from "node:util";
 import { getCliClient } from "sanity/cli";
 import { localPlan } from "./localPlan.js";
 import { localImagePaths, withImageUrls } from "./localImages.js";
@@ -22,7 +23,25 @@ const local = JSON.parse(
   await readFile(new URL("../../scripts/local-projects.json", import.meta.url), "utf8")
 );
 
-const client = getCliClient({ apiVersion: "2024-06-01" }).withConfig({ perspective: "raw" });
+// A SANITY_WRITE_TOKEN (Editor) in studio/.env or the root .env is used when
+// set; otherwise the CLI login is, which must be a member of this project.
+// Empty values are skipped, so an empty key in one file doesn't hide the other.
+const readToken = async (file) => {
+  try {
+    return parseEnv(await readFile(new URL(file, import.meta.url), "utf8")).SANITY_WRITE_TOKEN;
+  } catch {
+    return undefined; // no such file
+  }
+};
+const token =
+  process.env.SANITY_WRITE_TOKEN ||
+  (await readToken("../.env")) ||
+  (await readToken("../../.env")) ||
+  undefined;
+const client = getCliClient({ apiVersion: "2024-06-01", ...(token && { token }) }).withConfig({
+  perspective: "raw",
+});
+console.log(token ? "Auth: SANITY_WRITE_TOKEN" : "Auth: your Sanity CLI login");
 
 // Read every image first, so a missing file stops the run before any upload.
 const paths = localImagePaths(local.projects ?? []);
